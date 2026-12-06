@@ -1,0 +1,122 @@
+import React, { useState } from 'react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { BUSINESS_INFO } from '../data/services';
+import { PageView } from '../types';
+
+interface NavbarProps {
+  activePage: PageView;
+  onNavigate: (page: PageView, sectionId?: string) => void;
+}
+
+const LINKS: { label: string; page: PageView; section?: string }[] = [
+  { label: 'Beranda', page: 'home' },
+  { label: 'Profil', page: 'home', section: 'profile-section' },
+  { label: 'Layanan', page: 'home', section: 'layanan' },
+  { label: 'Galeri', page: 'home', section: 'galeri' },
+  { label: 'Katalog', page: 'catalog' },
+  { label: 'Kontak', page: 'home', section: 'kontak-lokasi' },
+];
+
+export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const ctaUrl = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+    'Halo Agung Jaya Teknik! Saya ingin konsultasi & estimasi harga.'
+  )}`;
+
+  const isActive = (link: (typeof LINKS)[number]) =>
+    (link.page === 'catalog' && activePage === 'catalog') ||
+    (link.label === 'Beranda' && activePage === 'home');
+
+  const go = (link: (typeof LINKS)[number]) => {
+    setMenuOpen(false);
+    onNavigate(link.page, link.section);
+  };
+
+  return (
+    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-[#E3EDF5]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-6">
+        {/* Logo */}
+        <button
+          type="button"
+          onClick={() => onNavigate('home')}
+          className="flex items-center shrink-0"
+          aria-label="Agung Jaya Teknik, ke beranda"
+        >
+          <img
+            src="/ajt-logo-no-bg.png"
+            alt="Agung Jaya Teknik - Las & Bubut"
+            className="h-20 w-auto object-contain"
+          />
+        </button>
+
+        {/* Desktop links */}
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Navigasi utama">
+          {LINKS.map((link) => (
+            <button
+              key={link.label}
+              type="button"
+              onClick={() => go(link)}
+              className={`text-sm font-medium transition-colors ${isActive(link)
+                  ? 'text-[#0B2239] font-semibold'
+                  : 'text-[#4F6B85] hover:text-[#0B2239]'
+                }`}
+            >
+              {link.label}
+            </button>
+          ))}
+        </nav>
+
+        {/* CTA + mobile toggle */}
+        <div className="flex items-center gap-2">
+          <a
+            href={ctaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#0B2239] hover:bg-[#133353] text-white text-sm font-semibold pl-5 pr-4 py-2.5 transition-colors"
+          >
+            Konsultasi
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
+            className="lg:hidden w-10 h-10 rounded-xl border border-[#D9E6F2] text-[#0B2239] flex items-center justify-center"
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile panel */}
+      {menuOpen && (
+        <div className="lg:hidden border-t border-[#E3EDF5] bg-white">
+          <nav className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col" aria-label="Navigasi seluler">
+            {LINKS.map((link) => (
+              <button
+                key={link.label}
+                type="button"
+                onClick={() => go(link)}
+                className={`text-left py-3 text-[15px] border-b border-[#EEF4F9] last:border-0 ${isActive(link) ? 'font-semibold text-[#0B2239]' : 'text-[#4F6B85]'
+                  }`}
+              >
+                {link.label}
+              </button>
+            ))}
+            <a
+              href={ctaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 sm:hidden inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0B2239] text-white text-sm font-semibold py-3"
+            >
+              Konsultasi
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+};

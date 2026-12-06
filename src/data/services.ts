@@ -1,0 +1,345 @@
+import {
+  MainServiceCard,
+  TestimonialItem,
+  CatalogItem,
+  CatalogCategory,
+} from '../types';
+
+export const BUSINESS_INFO = {
+  name: 'Agung Jaya Teknik',
+  shortName: 'AJT',
+  tagline: 'Bengkel Las & Bubut Presisi',
+  whatsappNumber: '6281234567890',
+  displayPhone: '+62 812-3456-7890',
+  email: 'order@agungjayateknik.co.id',
+  address:
+    'Jl. Raya Industri Logam No. 48, Kec. Waru, Kab. Sidoarjo — Jawa Timur 61256',
+  operationalHours: 'Senin – Sabtu: 08.00 – 17.00 WIB',
+  mapEmbedUrl:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.179561534294!2d112.7263!3d-7.3338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMjAnMDEuNyJTIDExMsKwNDMnMzQuNyJF!5e0!3m2!1sid!2sid!4v1700000000000',
+  socials: {
+    instagram: 'https://instagram.com/agungjayateknik.las',
+    facebook: 'https://facebook.com/agungjayateknik',
+    tiktok: 'https://tiktok.com/@agungjayateknik',
+  },
+};
+
+export const MAIN_SERVICES: MainServiceCard[] = [
+  {
+    id: 'pagar-railing',
+    number: '01',
+    title: 'Pagar & Railing Tangga (Besi & Stainless Steel)',
+    subtitle: 'Minimalis • Laser Cutting • Klasik • Klasik Modern',
+    summary:
+      'Fabrikasi pagar eksterior dan railing tangga interior/balkon dengan pilihan material besi galvanis anti-karat maupun stainless steel SUS 304.',
+    iconName: 'shield',
+    subServices: [
+      {
+        id: 'pagar-minimalis',
+        name: 'Pagar Besi & SS — Minimalis',
+        material: 'Hollow Galvanis / Stainless Steel 304',
+        description:
+          'Garis geometris tegas dan bersih untuk hunian modern, ruko, serta perkantoran.',
+        tag: 'Terlaris',
+      },
+      {
+        id: 'pagar-laser',
+        name: 'Pagar Besi & SS — Laser Cutting',
+        material: 'Plat Besi 2mm–3mm CNC Laser',
+        description:
+          'Motif artistik presisi tinggi dengan mesin CNC laser cutting dan finishing powder coating.',
+        tag: 'Custom Motif',
+      },
+      {
+        id: 'pagar-klasik',
+        name: 'Pagar Besi & SS — Klasik & Klasik Modern',
+        material: 'Besi Tempa Solid / Ornamen Cor',
+        description:
+          'Detail lengkung tempa elegan dan perpaduan pilar kokoh untuk tampilan mewah tahan lama.',
+      },
+      {
+        id: 'railing-tangga',
+        name: 'Railing Tangga Besi & SS (Minimalis, Klasik, Klasik Modern)',
+        material: 'Besi Hollow, Stainless Mirror/Hairline, Handrail Kayu/SS',
+        description:
+          'Konstruksi pegangan tangga ergonomis, presisi sudut kemiringan, dan sambungan las halus tanpa cacat.',
+      },
+    ],
+  },
+  {
+    id: 'kanopi',
+    number: '02',
+    title: 'Konstruksi Kanopi Baja & Besi',
+    subtitle: 'Atap Spandek • Atap Rooftop (uPVC Dingin)',
+    summary:
+      'Pemasangan kanopi carport, teras, dan area komersial dengan perhitungan beban angin serta struktur rangka kokoh dan rapi.',
+    iconName: 'home',
+    subServices: [
+      {
+        id: 'kanopi-spandek',
+        name: 'Kanopi Atap Spandek (Polos / Pasir)',
+        material: 'Rangka Hollow Galvanis / WF + Spandek Zincalume',
+        description:
+          'Solusi ekonomis dan kuat untuk carport maupun gudang, tersedia varian spandek pasir peredam suara hujan.',
+      },
+      {
+        id: 'kanopi-rooftop',
+        name: 'Kanopi Atap Rooftop (uPVC Double Layer)',
+        material: 'Rangka Besi Galvanis Anti-Karat + Atap uPVC Rooftop',
+        description:
+          'Meredam panas matahari secara optimal dan senyap saat hujan deras dengan tampilan plafon bawah bersih.',
+        tag: 'Rekomendasi Hunian',
+      },
+    ],
+  },
+  {
+    id: 'roll-bubut',
+    number: '03',
+    title: 'Jasa Roll Logam & Bubut Presisi',
+    subtitle: 'Roll Pipa Bulat & Kotak • Roll Virkan (Nako) • Jasa Bubut',
+    summary:
+      'Layanan bengkel pengerjaan logam (metalworking) untuk kebutuhan arsitektural melengkung maupun komponen mesin industri.',
+    iconName: 'cog',
+    subServices: [
+      {
+        id: 'roll-pipa',
+        name: 'Jasa Roll Pipa Bulat & Pipa Kotak (Hollow)',
+        material: 'Besi Hitam, Galvanis, Stainless Steel',
+        description:
+          'Pembentukan radius lengkung simetris tanpa penyok untuk rangka kanopi lengkung, kubah, dan struktur.',
+      },
+      {
+        id: 'roll-virkan',
+        name: 'Jasa Roll Besi Virkan (Nako)',
+        material: 'Besi Nako Polos / Ulir Berbagai Ukuran',
+        description:
+          'Pengerolan besi virkan presisi untuk kebutuhan teralis pengaman, ornamen klasik, maupun komponen konstruksi.',
+      },
+      {
+        id: 'jasa-bubut',
+        name: 'Jasa Bubut Manual & Fabrikasi Komponen',
+        material: 'Baja S45C, Stainless, Kuningan, Aluminium, Nylon',
+        description:
+          'Pembuatan as roda, bushing, pulley, ulir presisi, dan rekondisi sparepart mesin pabrik maupun bengkel.',
+        tag: 'Presisi Tinggi',
+      },
+    ],
+  },
+];
+
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 't1',
+    clientName: 'Bapak Hendra Wijaya',
+    role: 'Pemilik Rumah',
+    origin: 'CitraGarden, Sidoarjo',
+    projectType: 'Pagar Laser Cutting & Kanopi Rooftop',
+    quote:
+      'Hasil las-lasannya sangat halus dan rapi, hampir tidak terlihat sambungannya.',
+    rating: 5,
+    photo: '/testimonials/testimonial_2.jpg',
+  },
+  {
+    id: 't2',
+    clientName: 'Ibu Ratna Kusuma',
+    role: 'Pemilik Hunian',
+    origin: 'Rungkut, Surabaya',
+    projectType: 'Railing Tangga Stainless Klasik Modern',
+    quote:
+      'Tim Agung Jaya Teknik sangat komunikatif saat survei lokasi dan harganya transparan.',
+    rating: 5,
+    photo: '/testimonials/testimonial_3.jpg',
+  },
+  {
+    id: 't3',
+    clientName: 'Ir. Bambang Sutrisno',
+    role: 'Kontraktor Sipil',
+    origin: 'Waru, Sidoarjo',
+    projectType: 'Jasa Roll Pipa Kotak & Bubut Bushing',
+    quote:
+      'Radius lengkungnya presisi dan toleransi bubutannya pas tanpa perlu kerja dua kali.',
+    rating: 5,
+    photo: '/testimonials/testimonial_1.jpg',
+  },
+];
+
+export const CATALOG_CATEGORIES: CatalogCategory[] = [
+  'Semua',
+  'Pagar Besi & SS',
+  'Railing Tangga',
+  'Kanopi',
+  'Jasa Roll & Bubut',
+];
+
+export const CATALOG_ITEMS: CatalogItem[] = [
+  {
+    id: 'cat-01',
+    title: 'Pagar Besi Minimalis Garis Horizontal',
+    category: 'Pagar Besi & SS',
+    styleVariant: 'Minimalis',
+    materialSpec: 'Besi Hollow Galvanis 40x60 & 20x40 (Tebal 1.6mm)',
+    finishing: 'Epoxy Primer + Cat Duco Hitam Doff',
+    estimatedLeadTime: '7 – 10 Hari Kerja',
+    description:
+      'Desain pagar dorong dan lipat minimalis dengan jarak kisi presisi untuk menjaga privasi sekaligus sirkulasi udara rumah.',
+    highlights: [
+      'Anti karat dengan lapisan epoxy penuh',
+      'Roda rel siku heavy-duty senyap',
+      'Kunci slot tanam berkualitas',
+    ],
+    videoSrc: '/videos/katalog-11.mp4'
+  },
+  {
+    id: 'cat-02',
+    title: 'Pagar Plat Laser Cutting Motif Geometris',
+    category: 'Pagar Besi & SS',
+    styleVariant: 'Laser Cutting',
+    materialSpec: 'Frame Hollow 50x100 + Plat Besi 2.3mm CNC Laser',
+    finishing: 'Powder Coating / Cat Semprot Industrial',
+    estimatedLeadTime: '10 – 14 Hari Kerja',
+    description:
+      'Kombinasi rangka kokoh dengan panel plat pemotongan laser CNC berpresisi tinggi untuk fasad rumah mewah.',
+    highlights: [
+      'Bebas pilih puluhan motif katalog / custom',
+      'Tepi potongan halus & bebas geram',
+      'Tersedia opsi kombinasi stainless steel',
+    ],
+    videoSrc: '/videos/katalog-12.mp4',
+  },
+  {
+    id: 'cat-03',
+    title: 'Pagar Klasik Modern Ornamen Tempa',
+    category: 'Pagar Besi & SS',
+    styleVariant: 'Klasik Modern',
+    materialSpec: 'Besi Nako 16mm & Ornamen Aluminium Cor',
+    finishing: 'Hitam Glossy + Aksen Tembaga / Emas',
+    estimatedLeadTime: '14 – 21 Hari Kerja',
+    description:
+      'Perpaduan garis vertikal tegas khas modern dengan mahkota lengkung klasik yang berwibawa.',
+    highlights: [
+      'Ornamen cor tebal tidak mudah patah',
+      'Engsel bubut custom anti-turun',
+      'Kokoh untuk bentang lebar',
+    ],
+    videoSrc: '/videos/katalog-8.mp4',
+  },
+  {
+    id: 'cat-04',
+    title: 'Pagar Stainless Steel SUS 304 Minimalis',
+    category: 'Pagar Besi & SS',
+    styleVariant: 'Minimalis SS',
+    materialSpec: 'Pipa Kotak Stainless Steel 304 (1.2mm - 1.5mm)',
+    finishing: 'Mirror Kilap / Hairline Satin',
+    estimatedLeadTime: '7 – 12 Hari Kerja',
+    description:
+      'Tahan korosi cuaca ekstrem tanpa perlu pengecatan ulang, ideal untuk hunian jangka panjang.',
+    highlights: [
+      'Pengelasan Argon TIG rapi & mengkilap',
+      'Bebas perawatan cat selamanya',
+      'Kesan bersih dan modern',
+    ],
+    videoSrc: '/videos/katalog-3.mp4',
+  },
+  {
+    id: 'cat-05',
+    title: 'Railing Tangga Besi Minimalis Industrial',
+    category: 'Railing Tangga',
+    styleVariant: 'Minimalis',
+    materialSpec: 'Hollow Galvanis 40x40 & Handrail Kayu Kamper / Besi',
+    finishing: 'Cat Duco Hitam Matte',
+    estimatedLeadTime: '5 – 7 Hari Kerja',
+    description:
+      'Railing tangga dalam ruangan dengan garis jari-jari vertikal aman untuk anak-anak dan estetis.',
+    highlights: [
+      'Pemasangan dynabolt tertanam kuat',
+      'Sambungan las gerinda halus rata',
+      'Tinggi standar ergonomis 90 cm',
+    ],
+    videoSrc: '/videos/katalog-4.mp4',
+  },
+  {
+    id: 'cat-06',
+    title: 'Railing Tangga Klasik & Klasik Modern',
+    category: 'Railing Tangga',
+    styleVariant: 'Klasik / Klasik Modern',
+    materialSpec: 'Besi Virkan Roll & Ornamen Tempa',
+    finishing: 'Cat Duco Putih Gading / Hitam Klasik',
+    estimatedLeadTime: '10 – 14 Hari Kerja',
+    description:
+      'Mengikuti kontur tangga lurus maupun melingkar (spiral) dengan lengkungan besi tempa harmonis.',
+    highlights: [
+      'Bisa mengikuti tangga putar / melengkung',
+      'Detail lekukan simetris',
+      'Kesan mewah pada ruang utama',
+    ],
+    videoSrc: '/videos/katalog-13.mp4',
+  },
+  {
+    id: 'cat-07',
+    title: 'Kanopi Carport Atap Rooftop uPVC',
+    category: 'Kanopi',
+    styleVariant: 'Atap Rooftop',
+    materialSpec: 'Rangka Double Hollow 50x100 + Atap uPVC Rooftop 10mm',
+    finishing: 'Cat Epoxy + Cat Akhir Abu-abu / Hitam',
+    estimatedLeadTime: '4 – 6 Hari Kerja',
+    description:
+      'Kanopi premium berongga udara yang menolak panas hingga 70% dan meredam suara bising air hujan.',
+    highlights: [
+      'Tampilan bawah rapi seperti plafon',
+      'Struktur tanpa tiang tengah (opsi kantilever)',
+      'Talang air tersembunyi rapi',
+    ],
+    videoSrc: '/videos/katalog-2.mp4',
+  },
+  {
+    id: 'cat-08',
+    title: 'Kanopi Atap Spandek Pasir Rangka Galvanis',
+    category: 'Kanopi',
+    styleVariant: 'Atap Spandek',
+    materialSpec: 'Rangka Hollow Galvanis 40x80 + Spandek Pasir 0.35mm',
+    finishing: 'Cat Anti Karat Zinc Chromate + Top Coat',
+    estimatedLeadTime: '3 – 5 Hari Kerja',
+    description:
+      'Pilihan tepat untuk carport, area jemur, maupun kanopi ruko dengan biaya efisien dan daya tahan tinggi.',
+    highlights: [
+      'Lapisan pasir meredam suara rintik hujan',
+      'Pemasangan cepat & presisi',
+      'Tahan karat dan angin kencang',
+    ],
+    videoSrc: '/videos/katalog-1.mp4',
+  },
+  {
+    id: 'cat-09',
+    title: 'Jasa Roll Pipa Bulat & Pipa Kotak (Hollow)',
+    category: 'Jasa Roll & Bubut',
+    styleVariant: 'Roll Pipa Bulat & Kotak',
+    materialSpec: 'Pipa Besi / SS Ø 0.5" – 4" & Hollow 20x20 – 100x100',
+    finishing: 'Raw Material / Sesuai Permintaan Radius',
+    estimatedLeadTime: '1 – 3 Hari Kerja',
+    description:
+      'Pengerolan presisi menggunakan mesin roll hidrolik/mekanik untuk rangka kanopi lengkung, kubah masjid, dan konstruksi.',
+    highlights: [
+      'Lengkungan mulus tanpa gelombang',
+      'Bisa bawa bahan sendiri atau terima beres',
+      'Akurasi radius sesuai mal gambar',
+    ],
+    videoSrc: '/videos/katalog-9.mp4',
+  },
+  {
+    id: 'cat-10',
+    title: 'Jasa Roll Besi Virkan (Nako) & Jasa Bubut Custom',
+    category: 'Jasa Roll & Bubut',
+    styleVariant: 'Roll Virkan & Bubut Presisi',
+    materialSpec: 'Besi Nako 10mm–25mm, Baja As S45C, Bronze, SS',
+    finishing: 'Presisi Mikrometer / Siap Pasang',
+    estimatedLeadTime: '1 – 4 Hari Kerja',
+    description:
+      'Pengerjaan roll besi virkan (nako) dan pembubutan as, bushing, flange, pulley, serta perbaikan part mesin industri.',
+    highlights: [
+      'Toleransi ukuran presisi tinggi',
+      'Menerima satuan maupun partai bengkel/pabrik',
+      'Konsultasi teknis langsung dengan operator',
+    ],
+    videoSrc: '/videos/katalog-10.mp4',
+  },
+];
