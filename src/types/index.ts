@@ -6,6 +6,8 @@ export interface SubServiceItem {
   material: string;
   description: string;
   tag?: string;
+  mediaSrc?: string;
+  mediaType?: 'video' | 'image';
 }
 
 export interface MainServiceCard {
@@ -15,6 +17,8 @@ export interface MainServiceCard {
   subtitle: string;
   summary: string;
   iconName: 'shield' | 'home' | 'cog';
+  mediaSrc?: string;
+  mediaType?: 'video' | 'image';
   subServices: SubServiceItem[];
 }
 

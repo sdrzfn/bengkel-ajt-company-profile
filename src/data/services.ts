@@ -26,102 +26,103 @@ export const BUSINESS_INFO = {
 
 export const MAIN_SERVICES: MainServiceCard[] = [
   {
-    id: 'pagar-railing',
+    id: 'pagar-railing-balkon',
     number: '01',
-    title: 'Pagar & Railing Tangga (Besi & Stainless Steel)',
-    subtitle: 'Minimalis • Laser Cutting • Klasik • Klasik Modern',
+    title: 'Pagar, Railing Tangga & Balkon',
+    subtitle: 'Besi Galvanis & Stainless Steel SUS 304',
     summary:
-      'Fabrikasi pagar eksterior dan railing tangga interior/balkon dengan pilihan material besi galvanis anti-karat maupun stainless steel SUS 304.',
+      'Fabrikasi pagar fasad, railing tangga, dan balkon dengan sambungan las rapi, struktur kokoh, serta pilihan finishing yang menyesuaikan karakter hunian maupun komersial.',
     iconName: 'shield',
+    mediaSrc: '/videos/katalog-11.mp4',
+    mediaType: 'video',
     subServices: [
       {
         id: 'pagar-minimalis',
         name: 'Pagar Besi & SS — Minimalis',
         material: 'Hollow Galvanis / Stainless Steel 304',
         description:
-          'Garis geometris tegas dan bersih untuk hunian modern, ruko, serta perkantoran.',
+          'Garis desain tegas dan bersih untuk hunian modern, ruko, serta area komersial dengan ketahanan karat yang optimal.',
         tag: 'Terlaris',
+        mediaSrc: '/videos/katalog-11.mp4',
+        mediaType: 'video',
       },
       {
         id: 'pagar-laser',
         name: 'Pagar Besi & SS — Laser Cutting',
-        material: 'Plat Besi 2mm–3mm CNC Laser',
+        material: 'Plat Besi 2mm–3mm CNC Laser / SS',
         description:
-          'Motif artistik presisi tinggi dengan mesin CNC laser cutting dan finishing powder coating.',
+          'Motif artistik dan geometris presisi tinggi dengan pemotongan laser rapi serta rangka penguat yang kokoh.',
         tag: 'Custom Motif',
+        mediaSrc: '/videos/katalog-12.mp4',
+        mediaType: 'video',
       },
       {
         id: 'pagar-klasik',
         name: 'Pagar Besi & SS — Klasik & Klasik Modern',
-        material: 'Besi Tempa Solid / Ornamen Cor',
+        material: 'Besi Tempa / Virkan / Stainless Steel',
         description:
-          'Detail lengkung tempa elegan dan perpaduan pilar kokoh untuk tampilan mewah tahan lama.',
+          'Perpaduan aksen klasik berwibawa dan proporsi modern yang selaras untuk rumah tinggal maupun bangunan bergaya elegan.',
+        mediaSrc: '/videos/katalog-8.mp4',
+        mediaType: 'video',
       },
       {
         id: 'railing-tangga',
         name: 'Railing Tangga Besi & SS (Minimalis, Klasik, Klasik Modern)',
-        material: 'Besi Hollow, Stainless Mirror/Hairline, Handrail Kayu/SS',
+        material: 'Besi Hollow, Virkan & Stainless Steel',
         description:
-          'Konstruksi pegangan tangga ergonomis, presisi sudut kemiringan, dan sambungan las halus tanpa cacat.',
+          'Konstruksi pegangan tangga yang aman, ergonomis, dan presisi mengikuti kemiringan tangga lurus maupun putar.',
+        mediaSrc: '/videos/katalog-4.mp4',
+        mediaType: 'video',
+      },
+      {
+        id: 'balkon-minimalis',
+        name: 'Balkon Besi & SS — Minimalis',
+        material: 'Hollow Galvanis / Stainless Steel 304',
+        description:
+          'Pengaman balkon lantai atas dengan tampilan bersih, terbuka, dan tahan cuaca luar ruangan.',
+        mediaSrc: '/videos/katalog-3.mp4',
+        mediaType: 'video',
+      },
+      {
+        id: 'balkon-klasik',
+        name: 'Balkon Besi & SS — Klasik & Klasik Modern',
+        material: 'Besi Tempa / Ornamen / Stainless Steel',
+        description:
+          'Sentuhan detail lengkung dan aksen dekoratif yang mempercantik fasad balkon sekaligus menjaga keamanan penghuni.',
+        mediaSrc: '/videos/katalog-13.mp4',
+        mediaType: 'video',
       },
     ],
   },
   {
-    id: 'kanopi',
+    id: 'roll-logam',
     number: '02',
-    title: 'Konstruksi Kanopi Baja & Besi',
-    subtitle: 'Atap Spandek • Atap Rooftop (uPVC Dingin)',
+    title: 'Jasa Roll Pipa & Besi Virkan',
+    subtitle: 'Pipa Bulat • Pipa Kotak (Hollow) • Besi Virkan (Nako)',
     summary:
-      'Pemasangan kanopi carport, teras, dan area komersial dengan perhitungan beban angin serta struktur rangka kokoh dan rapi.',
-    iconName: 'home',
-    subServices: [
-      {
-        id: 'kanopi-spandek',
-        name: 'Kanopi Atap Spandek (Polos / Pasir)',
-        material: 'Rangka Hollow Galvanis / WF + Spandek Zincalume',
-        description:
-          'Solusi ekonomis dan kuat untuk carport maupun gudang, tersedia varian spandek pasir peredam suara hujan.',
-      },
-      {
-        id: 'kanopi-rooftop',
-        name: 'Kanopi Atap Rooftop (uPVC Double Layer)',
-        material: 'Rangka Besi Galvanis Anti-Karat + Atap uPVC Rooftop',
-        description:
-          'Meredam panas matahari secara optimal dan senyap saat hujan deras dengan tampilan plafon bawah bersih.',
-        tag: 'Rekomendasi Hunian',
-      },
-    ],
-  },
-  {
-    id: 'roll-bubut',
-    number: '03',
-    title: 'Jasa Roll Logam & Bubut Presisi',
-    subtitle: 'Roll Pipa Bulat & Kotak • Roll Virkan (Nako) • Jasa Bubut',
-    summary:
-      'Layanan bengkel pengerjaan logam (metalworking) untuk kebutuhan arsitektural melengkung maupun komponen mesin industri.',
+      'Pengerolan material logam presisi dengan radius lengkung simetris untuk kebutuhan rangka kanopi lengkung, kubah, teralis, maupun konstruksi khusus.',
     iconName: 'cog',
+    mediaSrc: '/videos/katalog-9.mp4',
+    mediaType: 'video',
     subServices: [
       {
         id: 'roll-pipa',
         name: 'Jasa Roll Pipa Bulat & Pipa Kotak (Hollow)',
-        material: 'Besi Hitam, Galvanis, Stainless Steel',
+        material: 'Besi Hitam, Galvanis & Stainless Steel',
         description:
-          'Pembentukan radius lengkung simetris tanpa penyok untuk rangka kanopi lengkung, kubah, dan struktur.',
+          'Pembentukan lengkung pipa bulat dan kotak secara halus dan konsisten tanpa penyok berlebih untuk berbagai kebutuhan struktur.',
+        tag: 'Presisi Lengkung',
+        mediaSrc: '/videos/katalog-9.mp4',
+        mediaType: 'video',
       },
       {
         id: 'roll-virkan',
         name: 'Jasa Roll Besi Virkan (Nako)',
-        material: 'Besi Nako Polos / Ulir Berbagai Ukuran',
+        material: 'Besi Virkan / Nako Polos & Ulir',
         description:
-          'Pengerolan besi virkan presisi untuk kebutuhan teralis pengaman, ornamen klasik, maupun komponen konstruksi.',
-      },
-      {
-        id: 'jasa-bubut',
-        name: 'Jasa Bubut Manual & Fabrikasi Komponen',
-        material: 'Baja S45C, Stainless, Kuningan, Aluminium, Nylon',
-        description:
-          'Pembuatan as roda, bushing, pulley, ulir presisi, dan rekondisi sparepart mesin pabrik maupun bengkel.',
-        tag: 'Presisi Tinggi',
+          'Pengerolan besi virkan (nako) dengan akurasi radius yang rapi untuk ornamen, pengaman, dan komponen fabrikasi.',
+        mediaSrc: '/videos/katalog-10.mp4',
+        mediaType: 'video',
       },
     ],
   },
@@ -187,7 +188,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Roda rel siku heavy-duty senyap',
       'Kunci slot tanam berkualitas',
     ],
-    videoSrc: '/videos/katalog-11.mp4'
+    videoSrc: '/videos/katalog-11.mp4',
   },
   {
     id: 'cat-02',

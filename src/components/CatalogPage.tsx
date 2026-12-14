@@ -9,6 +9,7 @@ import {
   Layers,
   Paintbrush,
   Play,
+  Info,
 } from 'lucide-react';
 import {
   CATALOG_ITEMS,
@@ -22,16 +23,33 @@ interface CatalogPageProps {
   onBackHome: () => void;
 }
 
-interface CatalogCardProps {
+interface BentoCatalogCardProps {
   item: CatalogItem;
+  index: number;
   onOpenDetail: (item: CatalogItem) => void;
   onOrderWA: (item: CatalogItem) => void;
   capturedPosters: Record<string, string>;
   onCapturePoster: (id: string, dataUrl: string) => void;
 }
 
-const CatalogCard: React.FC<CatalogCardProps> = ({
+// Pola span bento 12-kolom per blok 4 item (lebar-sempit, lalu sempit-lebar)
+const getBentoSpanClass = (index: number) => {
+  const mod = index % 4;
+  switch (mod) {
+    case 0:
+      return 'md:col-span-7';
+    case 1:
+      return 'md:col-span-5';
+    case 2:
+      return 'md:col-span-5';
+    default:
+      return 'md:col-span-7';
+  }
+};
+
+const BentoCatalogCard: React.FC<BentoCatalogCardProps> = ({
   item,
+  index,
   onOpenDetail,
   onOrderWA,
   capturedPosters,
@@ -41,8 +59,8 @@ const CatalogCard: React.FC<CatalogCardProps> = ({
   const [isHovered, setIsHovered] = useState(false);
 
   const posterUrl = capturedPosters[item.id] ?? item.posterSrc;
+  const spanClass = getBentoSpanClass(index);
 
-  // Mengambil 1 frame statis dari video secara otomatis (default di detik ke-1)
   useEffect(() => {
     if (posterUrl || !item.videoSrc) return;
 
@@ -82,7 +100,7 @@ const CatalogCard: React.FC<CatalogCardProps> = ({
             onCapturePoster(item.id, dataUrl);
           }
         } catch {
-          // Fallback ke preload metadata normal jika canvas gagal diekstrak
+          // Fallback ke metadata poster bawaan jika gagal
         }
       });
     };
@@ -128,88 +146,80 @@ const CatalogCard: React.FC<CatalogCardProps> = ({
     <article
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="group bg-white border border-[#E3EDF5] hover:border-[#4A7C9E] rounded-3xl overflow-hidden flex flex-col justify-between transition-all hover:shadow-lg hover:shadow-[#0B2239]/5"
+      onClick={() => onOpenDetail(item)}
+      className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-white/10 hover:border-[#7DD3FC]/50 bg-[#0F2942] transition-all duration-500 hover:shadow-[0_20px_50px_-15px_rgba(56,189,248,0.25)] ${spanClass}`}
     >
-      <div>
-        <div className="h-48 w-full border-b border-[#D9E6F2] relative overflow-hidden bg-[#0B2239]">
-          <video
-            ref={videoRef}
-            src={item.videoSrc}
-            poster={posterUrl}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-          />
+      {/* Media Video Full-Bleed */}
+      <video
+        ref={videoRef}
+        src={item.videoSrc}
+        poster={posterUrl}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      />
 
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 bg-[#0B2239]/20 transition-opacity duration-300 ${
-              isHovered ? 'opacity-0' : 'opacity-100'
-            }`}
-          />
+      {/* Gradient Overlay ala Referensi Bento */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061320]/95 via-[#0B2239]/45 to-[#061320]/25 transition-opacity duration-500 ${
+          isHovered ? 'opacity-90' : 'opacity-100'
+        }`}
+      />
 
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-all duration-300 ${
-              isHovered ? 'opacity-0 scale-90' : 'opacity-100 scale-100'
-            }`}
-          >
-            <div className="w-10 h-10 rounded-full bg-white/90 text-[#0B2239] backdrop-blur-sm flex items-center justify-center shadow-md">
-              <Play className="w-4 h-4 fill-[#0B2239] ml-0.5" />
-            </div>
-          </div>
-
-          <span className="absolute top-3 left-3 text-[11px] font-extrabold bg-[#0B2239]/90 backdrop-blur-sm text-white px-2.5 py-1 rounded-md">
+      {/* Top Row: Category & Play Badge */}
+      <div className="relative z-10 flex items-center justify-between p-4 sm:p-5">
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border border-white/15 bg-[#0B2239]/75 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-[#BAE6FD]">
             {item.category}
           </span>
-          <span className="absolute bottom-3 right-3 text-[11px] font-bold bg-white/95 text-[#0B2239] border border-[#D9E6F2] px-2.5 py-0.5 rounded">
-            Varian: {item.styleVariant}
+          <span className="hidden sm:inline-block rounded-full border border-white/10 bg-white/10 backdrop-blur-md px-2.5 py-1 text-[11px] font-medium text-white/85">
+            {item.styleVariant}
           </span>
         </div>
 
-        <div className="p-6">
-          <h2 className="text-lg font-extrabold text-[#0B2239] leading-snug">
-            {item.title}
-          </h2>
-          <p className="text-xs font-semibold text-[#4A7C9E] mt-1">
-            {item.materialSpec}
-          </p>
-          <p className="text-sm text-[#365573] mt-3 line-clamp-2 leading-relaxed">
-            {item.description}
-          </p>
-
-          <ul className="mt-4 space-y-1.5">
-            {item.highlights.map((hl, index) => (
-              <li
-                key={index}
-                className="flex items-center gap-2 text-xs font-medium text-[#1E3F5E]"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#4A7C9E] shrink-0" />
-                {hl}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <span
+          aria-hidden="true"
+          className={`inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#0B2239]/75 text-white backdrop-blur-md transition-all duration-300 ${
+            isHovered ? 'scale-90 opacity-0' : 'scale-100 opacity-100'
+          }`}
+        >
+          <Play className="h-3.5 w-3.5 fill-white ml-0.5" />
+        </span>
       </div>
 
-      <div className="px-6 pb-6 pt-3 border-t border-[#EAF2F8] flex items-center gap-2.5">
-        <button
-          type="button"
-          onClick={() => onOpenDetail(item)}
-          className="flex-1 py-2.5 px-3 rounded-full bg-[#EAF2F8] hover:bg-[#D9E6F2] text-[#0B2239] text-xs font-bold transition-colors"
+      {/* Bottom Content ala Referensi: Judul + Deskripsi Singkat + Aksi */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end p-5 sm:p-6">
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white leading-snug">
+          {item.title}
+        </h2>
+        <p className="mt-1 text-xs sm:text-sm text-white/75 line-clamp-2 max-w-2xl leading-relaxed">
+          {item.description}
+        </p>
+
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="pointer-events-auto mt-3.5 flex items-center gap-2.5"
         >
-          Detail Spesifikasi
-        </button>
-        <button
-          type="button"
-          onClick={() => onOrderWA(item)}
-          className="flex-1 py-2.5 px-3 rounded-full bg-[#0B2239] hover:bg-[#133353] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
-        >
-          <MessageSquare className="w-3.5 h-3.5 text-[#8BB8D9]" />
-          Tanya Harga
-        </button>
+          <button
+            type="button"
+            onClick={() => onOpenDetail(item)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 backdrop-blur-md px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+          >
+            <Info className="h-3.5 w-3.5 text-[#7DD3FC]" />
+            Spesifikasi
+          </button>
+          <button
+            type="button"
+            onClick={() => onOrderWA(item)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-[#EAF2F8] px-3.5 py-1.5 text-xs font-bold text-[#0B2239] transition-colors"
+          >
+            <MessageSquare className="h-3.5 w-3.5 text-[#0B2239]" />
+            Tanya Harga
+          </button>
+        </div>
       </div>
     </article>
   );
@@ -222,7 +232,6 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onBackHome }) => {
   const [activeModalItem, setActiveModalItem] = useState<CatalogItem | null>(
     null
   );
-
   const [capturedPosters, setCapturedPosters] = useState<Record<string, string>>(
     {}
   );
@@ -237,7 +246,8 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onBackHome }) => {
     const matchQuery =
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.styleVariant.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.materialSpec.toLowerCase().includes(searchQuery.toLowerCase());
+      item.materialSpec.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.description.toLowerCase().includes(searchQuery.toLowerCase());
     return matchCategory && matchQuery;
   });
 
@@ -259,12 +269,12 @@ Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.
   };
 
   return (
-    <section className="min-h-screen bg-[#F6F9FC] py-10 lg:py-14">
+    <section className="min-h-screen bg-[#0B2239] text-white py-10 lg:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#4A7C9E] hover:text-[#0B2239] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#8BB8D9] hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Kembali ke Beranda
@@ -272,30 +282,33 @@ Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.
 
         <FadeIn delay={0}>
           <div className="max-w-2xl mx-auto text-center mt-4 mb-8">
-            <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-[#4A7C9E]">
-              Katalog
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#7DD3FC]">
+              Katalog &amp; Portofolio
             </p>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0B2239]">
-              Contoh Pekerjaan &amp; Jasa
+            <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Hasil Karya &amp; Layanan Kami
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-[#365573]">
-              Referensi model pagar besi &amp; stainless steel, railing tangga, kanopi spandek/rooftop, serta jasa roll &amp; bubut dari <strong>Agung Jaya Teknik</strong>.
+            <p className="mt-3 text-sm sm:text-base text-[#BAE6FD]/80">
+              Arahkan kursor ke kartu untuk memutar cuplikan pengerjaan pagar besi &amp; stainless steel, railing tangga, kanopi, serta jasa roll &amp; bubut dari{' '}
+              <strong className="text-white">Agung Jaya Teknik</strong>.
             </p>
           </div>
         </FadeIn>
 
+        {/* Search Input */}
         <div className="relative w-full max-w-md mx-auto">
-          <Search className="w-4 h-4 text-[#4A7C9E] absolute left-4 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#7DD3FC] absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari laser cutting, rooftop, roll..."
+            placeholder="Cari laser cutting, rooftop, roll, bubut..."
             aria-label="Cari item katalog"
-            className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-[#DCE8F2] text-sm text-[#0B2239] focus:outline-none focus:border-[#0B2239]"
+            className="w-full pl-11 pr-4 py-3 rounded-full bg-[#0F2942] border border-white/15 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-[#7DD3FC]"
           />
         </div>
 
+        {/* Category Filter Pills */}
         <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto py-6">
           {CATALOG_CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
@@ -306,8 +319,8 @@ Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
                   active
-                    ? 'bg-[#0B2239] text-white'
-                    : 'bg-white text-[#0B2239] border border-[#DCE8F2] hover:bg-[#EAF2F8]'
+                    ? 'bg-[#38BDF8] text-[#061320]'
+                    : 'bg-[#0F2942] text-white/80 border border-white/10 hover:bg-[#16395D] hover:text-white'
                 }`}
               >
                 {cat}
@@ -316,10 +329,10 @@ Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.
           })}
         </div>
 
-        {/* Catalog Grid */}
+        {/* Bento Grid */}
         {filteredItems.length === 0 ? (
-          <div className="bg-white border border-[#D9E6F2] rounded-2xl p-12 text-center">
-            <p className="text-base font-bold text-[#0B2239]">
+          <div className="bg-[#0F2942] border border-white/10 rounded-3xl p-12 text-center">
+            <p className="text-base font-bold text-white">
               Tidak ada item katalog yang cocok dengan pencarian Anda.
             </p>
             <button
@@ -328,17 +341,18 @@ Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.
                 setSelectedCategory('Semua');
                 setSearchQuery('');
               }}
-              className="mt-4 px-5 py-2.5 rounded-xl bg-[#EAF2F8] text-[#0B2239] font-bold text-sm"
+              className="mt-4 px-5 py-2.5 rounded-full bg-white text-[#0B2239] font-bold text-sm hover:bg-[#EAF2F8] transition-colors"
             >
               Reset Filter Katalog
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredItems.map((item) => (
-              <CatalogCard
+          <div className="grid grid-cols-1 md:grid-cols-12 auto-rows-[270px] sm:auto-rows-[300px] gap-4 lg:gap-5">
+            {filteredItems.map((item, idx) => (
+              <BentoCatalogCard
                 key={item.id}
                 item={item}
+                index={idx}
                 onOpenDetail={setActiveModalItem}
                 onOrderWA={orderCatalogWA}
                 capturedPosters={capturedPosters}
@@ -349,17 +363,17 @@ Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.
         )}
       </div>
 
-      {/* Specification Detail Modal (Video otomatis berputar di dalam modal detail) */}
+      {/* Specification Detail Modal */}
       {activeModalItem && (
         <div
-          className="fixed inset-0 z-50 bg-[#0B2239]/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#040E18]/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveModalItem(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-xl w-full border border-[#E3EDF5] overflow-hidden shadow-2xl"
+            className="bg-[#0F2942] text-white rounded-3xl max-w-xl w-full border border-white/15 overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-56 relative border-b border-[#D9E6F2] bg-[#0B2239]">
+            <div className="h-56 relative border-b border-white/10 bg-[#061320]">
               <video
                 src={activeModalItem.videoSrc}
                 poster={
@@ -375,7 +389,7 @@ Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.
               <button
                 type="button"
                 onClick={() => setActiveModalItem(null)}
-                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white text-[#0B2239] flex items-center justify-center shadow"
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0B2239]/85 hover:bg-[#0B2239] text-white border border-white/15 flex items-center justify-center shadow"
                 aria-label="Tutup modal"
               >
                 <X className="w-5 h-5" />
@@ -384,43 +398,55 @@ Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.
 
             <div className="p-6 sm:p-8 space-y-5">
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#4A7C9E]">
-                  {activeModalItem.category}, {activeModalItem.styleVariant}
+                <span className="text-xs font-bold uppercase tracking-wider text-[#7DD3FC]">
+                  {activeModalItem.category} • {activeModalItem.styleVariant}
                 </span>
-                <h3 className="text-2xl font-extrabold text-[#0B2239] mt-1">
+                <h3 className="text-2xl font-bold text-white mt-1">
                   {activeModalItem.title}
                 </h3>
               </div>
 
-              <p className="text-sm text-[#365573] leading-relaxed">
+              <p className="text-sm text-white/80 leading-relaxed">
                 {activeModalItem.description}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#EAF2F8] p-4 rounded-2xl border border-[#D9E6F2] text-xs">
+              <ul className="space-y-1.5">
+                {activeModalItem.highlights.map((hl, index) => (
+                  <li
+                    key={index}
+                    className="flex items-center gap-2 text-xs font-medium text-[#BAE6FD]"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                    {hl}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#0B2239]/80 p-4 rounded-2xl border border-white/10 text-xs">
                 <div>
-                  <div className="flex items-center gap-1 font-bold text-[#4A7C9E] mb-1">
+                  <div className="flex items-center gap-1 font-bold text-[#7DD3FC] mb-1">
                     <Layers className="w-3.5 h-3.5" />
                     Material Utama
                   </div>
-                  <div className="font-bold text-[#0B2239]">
+                  <div className="font-semibold text-white">
                     {activeModalItem.materialSpec}
                   </div>
                 </div>
                 <div>
-                  <div className="flex items-center gap-1 font-bold text-[#4A7C9E] mb-1">
+                  <div className="flex items-center gap-1 font-bold text-[#7DD3FC] mb-1">
                     <Paintbrush className="w-3.5 h-3.5" />
                     Finishing
                   </div>
-                  <div className="font-bold text-[#0B2239]">
+                  <div className="font-semibold text-white">
                     {activeModalItem.finishing}
                   </div>
                 </div>
                 <div>
-                  <div className="flex items-center gap-1 font-bold text-[#4A7C9E] mb-1">
+                  <div className="flex items-center gap-1 font-bold text-[#7DD3FC] mb-1">
                     <Clock className="w-3.5 h-3.5" />
                     Estimasi Kerja
                   </div>
-                  <div className="font-bold text-[#0B2239]">
+                  <div className="font-semibold text-white">
                     {activeModalItem.estimatedLeadTime}
                   </div>
                 </div>
@@ -430,15 +456,15 @@ Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.
                 <button
                   type="button"
                   onClick={() => orderCatalogWA(activeModalItem)}
-                  className="flex-1 py-3.5 px-5 rounded-xl bg-[#0B2239] hover:bg-[#133353] text-white font-bold text-sm inline-flex items-center justify-center gap-2"
+                  className="flex-1 py-3.5 px-5 rounded-xl bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#061320] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#8BB8D9]" />
+                  <MessageSquare className="w-4 h-4" />
                   Pesan / Konsultasi Model Ini
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveModalItem(null)}
-                  className="py-3.5 px-5 rounded-xl bg-[#EAF2F8] text-[#0B2239] font-bold text-sm"
+                  className="py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition-colors"
                 >
                   Tutup
                 </button>
