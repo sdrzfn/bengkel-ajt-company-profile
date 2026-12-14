@@ -1,15 +1,8 @@
 import React from 'react';
-import {
-  ArrowDown,
-  ArrowRight,
-  MessageCircle,
-  CheckCircle2,
-  Award,
-  Ruler,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight, MessageCircle, CheckCircle2 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/services';
 import FadeIn from './FadeInAnimation';
+import { AdvantagesStack } from './AdvantagesStack';
 
 interface HeroSectionProps {
   onOpenCatalog: () => void;
@@ -157,54 +150,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
         </section>
-
-        {/* SECTION 2: KEUNGGULAN + CTA JELAJAHI */}
-        <section className="py-12 lg:py-16 bg-[#F8FAFC] border-t border-[#E3EDF5]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Header Text */}
-            <div className="max-w-2xl mx-auto text-center mb-8">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#4A7C9E]">
-                Keunggulan Kami
-              </p>
-              <h3 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0B2239] tracking-tight">
-                Standar pengerjaan rapi, kuat, dan presisi
-              </h3>
-            </div>
-
-            {/* 3 Card dalam 1 Container */}
-            <div className="rounded-3xl bg-white border border-[#E3EDF5] shadow-md shadow-[#0B2239]/5 overflow-hidden">
-              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E3EDF5]">
-                {[
-                  { icon: Award, title: 'Desain custom', sub: 'Minimalis hingga klasik' },
-                  { icon: Ruler, title: 'Roll & bubut', sub: 'Presisi dan simetris' },
-                  { icon: ShieldCheck, title: 'Tahan lama', sub: 'Finishing anti-karat' },
-                ].map(({ icon: Icon, title, sub }) => (
-                  <div key={title} className="p-6 sm:p-8 transition-colors hover:bg-[#F4F8FB]">
-                    <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#F4F8FB] border border-[#E3EDF5] text-[#0B2239]">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="mt-4 text-base font-bold text-[#0B2239]">{title}</div>
-                    <div className="mt-1 text-sm text-[#4F6B85]">{sub}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Tombol Jelajahi di bawah 3 card */}
-            <div className="mt-8 text-center">
-              <button
-                type="button"
-                onClick={onScrollToServices}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0B2239] hover:bg-[#163859] text-white text-sm font-semibold px-6 py-3 shadow-sm transition-colors"
-              >
-                Jelajahi 3 layanan utama
-                <ArrowDown className="w-4 h-4" />
-              </button>
-            </div>
-
-          </div>
-        </section>
       </FadeIn>
+
+      {/* SECTION 2: di luar FadeIn supaya efek sticky tidak terganggu */}
+      <AdvantagesStack onScrollToServices={onScrollToServices} />
     </>
   );
 };
