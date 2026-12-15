@@ -5,3 +5,5 @@
 /dist
 *.txt
 *.mp4
+.vercel
+.env*
