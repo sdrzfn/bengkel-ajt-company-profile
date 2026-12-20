@@ -78,7 +78,7 @@ export const TestimonialsSection: React.FC = () => {
                         style={{ backfaceVisibility: 'hidden' }}
                         className={`relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl p-6 lg:p-8 text-white ${
                           isCenter
-                            ? 'border border-[#7DD3FC]/45 bg-gradient-to-br from-[#2A68A0]/95 via-[#184673]/90 to-[#0B2239]/95 backdrop-blur-xl shadow-[0_20px_50px_-12px_rgba(14,165,233,0.38)]'
+                            ? 'border border-[#7DD3FC]/45 bg-gradient-to-br from-[#2A68A0]/95 via-[#184673]/90 to-[#0B2239]/95 backdrop-blur-md shadow-[0_20px_50px_-12px_rgba(14,165,233,0.38)]'
                             : 'border border-white/10 bg-[#0F2942]/70 backdrop-blur-md'
                         }`}
                       >
@@ -131,6 +131,7 @@ export const TestimonialsSection: React.FC = () => {
                           src={item.photo}
                           alt={`${item.clientName} - ${item.role}`}
                           loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover object-top transition-transform duration-700 group-hover/card:scale-105"
                         />
 
