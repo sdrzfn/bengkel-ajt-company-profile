@@ -130,7 +130,7 @@ const BentoCatalogCard: React.FC<BentoCatalogCardProps> = ({
     setIsHovered(true);
     const video = videoRef.current;
     if (video) {
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     }
   };
 
@@ -164,9 +164,8 @@ const BentoCatalogCard: React.FC<BentoCatalogCardProps> = ({
       {/* Gradient Overlay ala Referensi Bento */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061320]/95 via-[#0B2239]/45 to-[#061320]/25 transition-opacity duration-500 ${
-          isHovered ? 'opacity-90' : 'opacity-100'
-        }`}
+        className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061320]/95 via-[#0B2239]/45 to-[#061320]/25 transition-opacity duration-500 ${isHovered ? 'opacity-90' : 'opacity-100'
+          }`}
       />
 
       {/* Top Row: Category & Play Badge */}
@@ -182,9 +181,8 @@ const BentoCatalogCard: React.FC<BentoCatalogCardProps> = ({
 
         <span
           aria-hidden="true"
-          className={`inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#0B2239]/75 text-white backdrop-blur-md transition-all duration-300 ${
-            isHovered ? 'scale-90 opacity-0' : 'scale-100 opacity-100'
-          }`}
+          className={`inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#0B2239]/75 text-white backdrop-blur-md transition-all duration-300 ${isHovered ? 'scale-90 opacity-0' : 'scale-100 opacity-100'
+            }`}
         >
           <Play className="h-3.5 w-3.5 fill-white ml-0.5" />
         </span>
@@ -251,14 +249,53 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onBackHome }) => {
     return matchCategory && matchQuery;
   });
 
-  const orderCatalogWA = (item: CatalogItem) => {
-    const text = `Halo *Agung Jaya Teknik*, saya tertarik dengan item katalog berikut:
+  // Helper untuk mengubah data URL (hasil capture canvas) atau URL gambar menjadi File
+  const getPosterFile = async (
+    src: string,
+    fileName: string
+  ): Promise<File | null> => {
+    try {
+      const response = await fetch(src);
+      const blob = await response.blob();
+      return new File([blob], fileName, { type: blob.type || 'image/jpeg' });
+    } catch {
+      return null;
+    }
+  };
 
-- *Nama Model:* ${item.title}
-- *Kategori:* ${item.category} (${item.styleVariant})
-- *Spesifikasi:* ${item.materialSpec}
+  const orderCatalogWA = async (item: CatalogItem) => {
+    const posterSource = capturedPosters[item.id] ?? item.posterSrc;
+    const text = `Halo *${BUSINESS_INFO.name}*, saya tertarik dengan produk:
 
-Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.`;
+    - *Nama:* ${item.title}
+    - *Kode:* ${item.id.toUpperCase()}
+    - *Kategori:* ${item.category} (${item.styleVariant})
+    - *Spesifikasi:* ${item.materialSpec}
+
+    Mohon informasi harga dan detail produk. Terima kasih.`;
+    
+    if (posterSource && typeof navigator !== 'undefined' && navigator.share) {
+      const file = await getPosterFile(posterSource, `${item.id}.jpg`);
+      if (
+        file &&
+        navigator.canShare &&
+        navigator.canShare({ files: [file] })
+      ) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: item.title,
+            text,
+          });
+          return;
+        } catch (err) {
+          if (err instanceof DOMException && err.name === 'AbortError') {
+            return;
+          }
+        }
+      }
+    }
+
     window.open(
       `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
         text
@@ -317,11 +354,10 @@ Mohon informasi estimasi harga per meter / unit dan jadwal survei. Terima kasih.
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
-                  active
-                    ? 'bg-[#38BDF8] text-[#061320]'
-                    : 'bg-[#0F2942] text-white/80 border border-white/10 hover:bg-[#16395D] hover:text-white'
-                }`}
+                className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${active
+                  ? 'bg-[#38BDF8] text-[#061320]'
+                  : 'bg-[#0F2942] text-white/80 border border-white/10 hover:bg-[#16395D] hover:text-white'
+                  }`}
               >
                 {cat}
               </button>
