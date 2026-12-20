@@ -9,8 +9,8 @@ export const BUSINESS_INFO = {
   name: 'Agung Jaya Teknik',
   shortName: 'AJT',
   tagline: 'Bengkel Las & Bubut Presisi',
-  whatsappNumber: '6281234567890',
-  displayPhone: '+62 812-3456-7890',
+  whatsappNumber: '6282131605858',
+  displayPhone: '+62 821-3160-5858',
   email: 'order@agungjayateknik.co.id',
   address:
     'Jl. Raya Industri Logam No. 48, Kec. Waru, Kab. Sidoarjo — Jawa Timur 61256',
@@ -33,7 +33,7 @@ export const MAIN_SERVICES: MainServiceCard[] = [
     summary:
       'Fabrikasi pagar fasad, railing tangga, dan balkon dengan sambungan las rapi, struktur kokoh, serta pilihan finishing yang menyesuaikan karakter hunian maupun komersial.',
     iconName: 'shield',
-    mediaSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-11.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MDQ3MDU1LCJpYXQiOjE3OTczNTA4MDU1NTF9.znVJkRKXUyaiaCvzVH493X7qPdki-cNIN7raxzaGd6s&vercel-blob-signature=GyyxmvefzSuKEzRk3ncLnCvNlUr0UyGJVmpE92bgkbY',
+    mediaSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-11.mp4',
     mediaType: 'video',
     subServices: [
       {
@@ -43,7 +43,7 @@ export const MAIN_SERVICES: MainServiceCard[] = [
         description:
           'Garis desain tegas dan bersih untuk hunian modern, ruko, serta area komersial dengan ketahanan karat yang optimal.',
         tag: 'Terlaris',
-        mediaSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-11.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MDQ3MDU1LCJpYXQiOjE3OTczNTA4MDU1NTF9.znVJkRKXUyaiaCvzVH493X7qPdki-cNIN7raxzaGd6s&vercel-blob-signature=GyyxmvefzSuKEzRk3ncLnCvNlUr0UyGJVmpE92bgkbY',
+        mediaSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-11.mp4',
         mediaType: 'video',
       },
       {
@@ -53,7 +53,7 @@ export const MAIN_SERVICES: MainServiceCard[] = [
         description:
           'Motif artistik dan geometris presisi tinggi dengan pemotongan laser rapi serta rangka penguat yang kokoh.',
         tag: 'Custom Motif',
-        mediaSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-12.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MTQ5NTYwLCJpYXQiOjE3OTczNTA5MDgwNjl9.jioHzBnMolYObBinNiVVY0hImRreUkihvtAFNMKdLc4&vercel-blob-signature=kmdg7fdqSL5EUlCIiCbjLQdFoQVYNdc6tR7A2i5vCBw',
+        mediaSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-12.mp4',
         mediaType: 'video',
       },
       {
@@ -62,7 +62,7 @@ export const MAIN_SERVICES: MainServiceCard[] = [
         material: 'Besi Tempa / Virkan / Stainless Steel',
         description:
           'Perpaduan aksen klasik berwibawa dan proporsi modern yang selaras untuk rumah tinggal maupun bangunan bergaya elegan.',
-        mediaSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-8.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MzAzMDUyLCJpYXQiOjE3OTczNTEwNjE1NDd9.n0F-fhc8AmRMUlXDkzHCRfZjv_t0BJp9sShUCtX7Tz8&vercel-blob-signature=kaR16byXvdyd_Fbef44VrpoCjY1KQqwMqZUeiTpjTCM',
+        mediaSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-8.mp4',
         mediaType: 'video',
       },
       {
@@ -71,7 +71,7 @@ export const MAIN_SERVICES: MainServiceCard[] = [
         material: 'Besi Hollow, Virkan & Stainless Steel',
         description:
           'Konstruksi pegangan tangga yang aman, ergonomis, dan presisi mengikuti kemiringan tangga lurus maupun putar.',
-        mediaSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-4.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MjQxOTA1LCJpYXQiOjE3OTczNTEwMDAzOTR9.qadtMQlfgxw8OYfu7QnVDMCslWosijQbzeDgx4Iawb8&vercel-blob-signature=wniC9Vl5ME76zIOqk6b39g6U5gZTODh8TUAb8tpbxG4',
+        mediaSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-4.mp4',
         mediaType: 'video',
       },
       {
@@ -80,7 +80,7 @@ export const MAIN_SERVICES: MainServiceCard[] = [
         material: 'Hollow Galvanis / Stainless Steel 304',
         description:
           'Pengaman balkon lantai atas dengan tampilan bersih, terbuka, dan tahan cuaca luar ruangan.',
-        mediaSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-3.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MjE3OTMxLCJpYXQiOjE3OTczNTA5NzY0MjR9.izU5MYz8nJrFZ-bkSAdADqzumUgk5spT-bQ8POoXARw&vercel-blob-signature=66wylokG6gty6Xox-sKlDBfccO1b1W9OtT2UEpQww-0',
+        mediaSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-3.mp4',
         mediaType: 'video',
       },
       {
@@ -89,7 +89,7 @@ export const MAIN_SERVICES: MainServiceCard[] = [
         material: 'Besi Tempa / Ornamen / Stainless Steel',
         description:
           'Sentuhan detail lengkung dan aksen dekoratif yang mempercantik fasad balkon sekaligus menjaga keamanan penghuni.',
-        mediaSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-13.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MTY3NjQ0LCJpYXQiOjE3OTczNTA5MjYxNjV9.piKd-MzrXgyonVWY2mdBYQ2Zr1BrTgY9ISzQYFOQYQE&vercel-blob-signature=CgIsVVbG7xmINeAlg9kI2fe_TpztpzKifhdGQ-4punI',
+        mediaSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-13.mp4',
         mediaType: 'video',
       },
     ],
@@ -102,7 +102,7 @@ export const MAIN_SERVICES: MainServiceCard[] = [
     summary:
       'Pengerolan material logam presisi dengan radius lengkung simetris untuk kebutuhan rangka kanopi lengkung, kubah, teralis, maupun konstruksi khusus.',
     iconName: 'cog',
-    mediaSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-9.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MzI4ODk2LCJpYXQiOjE3OTczNTEwODczODh9.ZR-Kvhj53e8UhxMCR5kO8kSTZubYd1XLDr4H7wbgvck&vercel-blob-signature=HQA2-garNx_vepA0z9d-CTCy3ro5OTHexVjHt6h20IU',
+    mediaSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-9.mp4',
     mediaType: 'video',
     subServices: [
       {
@@ -112,7 +112,7 @@ export const MAIN_SERVICES: MainServiceCard[] = [
         description:
           'Pembentukan lengkung pipa bulat dan kotak secara halus dan konsisten tanpa penyok berlebih untuk berbagai kebutuhan struktur.',
         tag: 'Presisi Lengkung',
-        mediaSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-9.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MzI4ODk2LCJpYXQiOjE3OTczNTEwODczODh9.ZR-Kvhj53e8UhxMCR5kO8kSTZubYd1XLDr4H7wbgvck&vercel-blob-signature=HQA2-garNx_vepA0z9d-CTCy3ro5OTHexVjHt6h20IU',
+        mediaSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-9.mp4',
         mediaType: 'video',
       },
       {
@@ -121,7 +121,7 @@ export const MAIN_SERVICES: MainServiceCard[] = [
         material: 'Besi Virkan / Nako Polos & Ulir',
         description:
           'Pengerolan besi virkan (nako) dengan akurasi radius yang rapi untuk ornamen, pengaman, dan komponen fabrikasi.',
-        mediaSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-10.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MTIzMTczLCJpYXQiOjE3OTczNTA4ODE2NTV9.wE-FX939BiJW76TyJz51P3Pf2-vw4Uiiv3CFy1A-TlE&vercel-blob-signature=D9mgoZvWD2GUZAt-jOpmfO0xqWdjT4bkaUs_ckr4PEk',
+        mediaSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-10.mp4',
         mediaType: 'video',
       },
     ],
@@ -188,7 +188,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Roda rel siku heavy-duty senyap',
       'Kunci slot tanam berkualitas',
     ],
-    videoSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-11.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MDQ3MDU1LCJpYXQiOjE3OTczNTA4MDU1NTF9.znVJkRKXUyaiaCvzVH493X7qPdki-cNIN7raxzaGd6s&vercel-blob-signature=GyyxmvefzSuKEzRk3ncLnCvNlUr0UyGJVmpE92bgkbY',
+    videoSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-11.mp4',
   },
   {
     id: 'cat-02',
@@ -205,7 +205,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Tepi potongan halus & bebas geram',
       'Tersedia opsi kombinasi stainless steel',
     ],
-    videoSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-12.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MTQ5NTYwLCJpYXQiOjE3OTczNTA5MDgwNjl9.jioHzBnMolYObBinNiVVY0hImRreUkihvtAFNMKdLc4&vercel-blob-signature=kmdg7fdqSL5EUlCIiCbjLQdFoQVYNdc6tR7A2i5vCBw',
+    videoSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-12.mp4',
   },
   {
     id: 'cat-03',
@@ -222,7 +222,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Engsel bubut custom anti-turun',
       'Kokoh untuk bentang lebar',
     ],
-    videoSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-8.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MzAzMDUyLCJpYXQiOjE3OTczNTEwNjE1NDd9.n0F-fhc8AmRMUlXDkzHCRfZjv_t0BJp9sShUCtX7Tz8&vercel-blob-signature=kaR16byXvdyd_Fbef44VrpoCjY1KQqwMqZUeiTpjTCM',
+    videoSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-8.mp4',
   },
   {
     id: 'cat-04',
@@ -239,7 +239,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Bebas perawatan cat selamanya',
       'Kesan bersih dan modern',
     ],
-    videoSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-3.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MjE3OTMxLCJpYXQiOjE3OTczNTA5NzY0MjR9.izU5MYz8nJrFZ-bkSAdADqzumUgk5spT-bQ8POoXARw&vercel-blob-signature=66wylokG6gty6Xox-sKlDBfccO1b1W9OtT2UEpQww-0',
+    videoSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-3.mp4',
   },
   {
     id: 'cat-05',
@@ -256,7 +256,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Sambungan las gerinda halus rata',
       'Tinggi standar ergonomis 90 cm',
     ],
-    videoSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-4.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MjQxOTA1LCJpYXQiOjE3OTczNTEwMDAzOTR9.qadtMQlfgxw8OYfu7QnVDMCslWosijQbzeDgx4Iawb8&vercel-blob-signature=wniC9Vl5ME76zIOqk6b39g6U5gZTODh8TUAb8tpbxG4',
+    videoSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-4.mp4',
   },
   {
     id: 'cat-06',
@@ -273,7 +273,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Detail lekukan simetris',
       'Kesan mewah pada ruang utama',
     ],
-    videoSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-13.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MTY3NjQ0LCJpYXQiOjE3OTczNTA5MjYxNjV9.piKd-MzrXgyonVWY2mdBYQ2Zr1BrTgY9ISzQYFOQYQE&vercel-blob-signature=CgIsVVbG7xmINeAlg9kI2fe_TpztpzKifhdGQ-4punI',
+    videoSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-13.mp4',
   },
   {
     id: 'cat-07',
@@ -290,7 +290,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Struktur tanpa tiang tengah (opsi kantilever)',
       'Talang air tersembunyi rapi',
     ],
-    videoSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-2.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MjA4ODQzLCJpYXQiOjE3OTczNTA5NjczNDd9.pfPJxG9H2lo64-nTP3LYkaWGCdzQtZblAFifHWwx30s&vercel-blob-signature=004IVcyk_RBDYz9af06krYk-OZ8P7bu6ZB8qKUDfUoA',
+    videoSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-2.mp4',
   },
   {
     id: 'cat-08',
@@ -307,7 +307,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Pemasangan cepat & presisi',
       'Tahan karat dan angin kencang',
     ],
-    videoSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-1.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MDk2NDU5LCJpYXQiOjE3OTczNTA4NTQ5ODF9.xMbVFy_k-u4Mrj-nQRJ7kknDEF4n9r8x0aKxw1HXOj0&vercel-blob-signature=Z5KizkJ-NFWUDEYObGWf32UzWQnWmKOkdUXvy9t3Q5Y',
+    videoSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-1.mp4',
   },
   {
     id: 'cat-09',
@@ -324,7 +324,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Bisa bawa bahan sendiri atau terima beres',
       'Akurasi radius sesuai mal gambar',
     ],
-    videoSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-9.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MzI4ODk2LCJpYXQiOjE3OTczNTEwODczODh9.ZR-Kvhj53e8UhxMCR5kO8kSTZubYd1XLDr4H7wbgvck&vercel-blob-signature=HQA2-garNx_vepA0z9d-CTCy3ro5OTHexVjHt6h20IU',
+    videoSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-9.mp4',
   },
   {
     id: 'cat-10',
@@ -341,6 +341,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Menerima satuan maupun partai bengkel/pabrik',
       'Konsultasi teknis langsung dengan operator',
     ],
-    videoSrc: 'https://qztt9rbvhi1gx1i2.private.blob.vercel-storage.com/katalog-10.mp4?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfUVpUdDlSYlZoaTFHeDFJMiIsIm93bmVySWQiOiJ0ZWFtX2FMZHhUUDBUd0J4WUlZR0Rlb3poZGVERCIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk3Mzk0MTIzMTczLCJpYXQiOjE3OTczNTA4ODE2NTV9.wE-FX939BiJW76TyJz51P3Pf2-vw4Uiiv3CFy1A-TlE&vercel-blob-signature=D9mgoZvWD2GUZAt-jOpmfO0xqWdjT4bkaUs_ckr4PEk',
+    videoSrc: 'https://5ohnfanvd4dujw4m.public.blob.vercel-storage.com/katalog-10.mp4',
   },
 ];
