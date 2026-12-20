@@ -15,11 +15,11 @@ const GALLERY: GalleryItem[] = [
   { id: 'pagar', title: 'Pagar & Railing', caption: 'Model minimalis hingga klasik', image: '/foto_pagar_3.jpeg' },
   { id: 'kanopi', title: 'Kanopi Spandek & Rooftop', caption: 'Rangka kokoh untuk hunian dan usaha', image: '/foto_kanopi.webp' },
   { id: 'bubut', title: 'Roll Pipa, Virkan & Bubut', caption: 'Presisi untuk proyek dan industri', image: '/foto_pagar_4.jpeg' },
-  { id: 'balkon', title: 'Railing Balkon', caption: 'Aman dan rapi untuk lantai atas', image: '/galeri_balkon.jpg' },
-  { id: 'tangga', title: 'Railing Tangga', caption: 'Disesuaikan dengan bentuk tangga', image: '/galeri_tangga.jpg' },
-  { id: 'gerbang', title: 'Pintu Gerbang', caption: 'Model geser atau ayun', image: '/galeri_gerbang.jpg' },
-  { id: 'teralis', title: 'Teralis Jendela', caption: 'Pengaman yang tetap enak dilihat', image: '/galeri_teralis.jpg' },
-  { id: 'las', title: 'Pekerjaan Las', caption: 'Pembuatan sesuai kebutuhan', image: '/galeri_las.jpg' },
+  { id: 'balkon', title: 'Railing Balkon', caption: 'Aman dan rapi untuk lantai atas', image: '/foto_railing.png' },
+  { id: 'tangga', title: 'Railing Tangga', caption: 'Disesuaikan dengan bentuk tangga', image: '/foto_tangga_2.jpeg' },
+  { id: 'gerbang', title: 'Pintu Gerbang', caption: 'Model geser atau ayun', image: '/foto_pagar_5.jpeg' },
+  { id: 'teralis', title: 'Teralis Jendela', caption: 'Pengaman yang tetap enak dilihat', image: '/foto_teralis.jpg' },
+  { id: 'las', title: 'Pekerjaan Las', caption: 'Pembuatan sesuai kebutuhan', image: '/foto_las.png' },
 ];
 
 const SPEED = 28; // piksel per detik
