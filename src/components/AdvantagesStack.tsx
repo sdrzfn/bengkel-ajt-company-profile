@@ -1,23 +1,22 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
-import { ArrowDown, Award, Ruler, ShieldCheck, ClipboardCheck, BadgeCheck } from 'lucide-react';
+import { ArrowDown, Award, Ruler, ShieldCheck, ClipboardCheck, BadgeCheck, CheckCircle2 } from 'lucide-react';
+import { MAIN_SERVICES } from '../data/services';
 
-/**
- * Foto opsional: taruh di public/images/keunggulan/ dengan nama <id>-1.jpg s/d <id>-3.jpg
- * (contoh: desain-1.jpg). Selama foto belum ada, kotak berisi ikon yang tampil.
- */
 const ITEMS = [
   {
     id: 'desain',
     icon: Award,
-    color: '#0B2545',
+    color: '#0B2239',
+    photo: '/foto_pagar_3.jpeg',
     title: 'Desain custom sesuai rumah Anda',
-    desc: 'Model pagar, railing, dan kanopi bisa dibuat mengikuti selera serta ukuran lokasi, dari minimalis hingga klasik.',
+    desc: 'Model pagar, railing, dan kanopi dibuat mengikuti selera serta ukuran lokasi, dari minimalis hingga klasik.',
     points: ['Minimalis, modern, klasik', 'Ukuran mengikuti lokasi'],
   },
   {
     id: 'bubut',
     icon: Ruler,
-    color: '#13407A',
+    color: '#133353',
+    photo: '/foto_pagar_4.jpeg',
     title: 'Roll & bubut yang presisi',
     desc: 'Jasa roll pipa, virkan, dan bubut untuk hasil lengkung serta komponen yang simetris.',
     points: ['Roll pipa & virkan', 'Bubut komponen logam'],
@@ -25,7 +24,8 @@ const ITEMS = [
   {
     id: 'tahan-lama',
     icon: ShieldCheck,
-    color: '#1A5FA8',
+    color: '#1B496E',
+    photo: '/foto_kanopi.webp',
     title: 'Kuat dan tahan lama',
     desc: 'Material besi dan stainless steel berstandar SNI dengan finishing anti-karat.',
     points: ['Material standar SNI', 'Finishing anti-karat'],
@@ -33,7 +33,8 @@ const ITEMS = [
   {
     id: 'survei',
     icon: ClipboardCheck,
-    color: '#1F6587',
+    color: '#2A5C82',
+    photo: '/foto_railing.png',
     title: 'Gratis survei & ukur lokasi',
     desc: 'Kami datang mengukur lebih dulu, sehingga desain dan estimasi harga sesuai kondisi di lapangan.',
     points: ['Konsultasi tanpa biaya', 'Estimasi sesuai ukuran'],
@@ -41,14 +42,14 @@ const ITEMS = [
   {
     id: 'garansi',
     icon: BadgeCheck,
-    color: '#3B4C8C',
+    color: '#3A6B8C',
+    photo: '/foto_las.png',
     title: 'Garansi kerapian las',
     desc: 'Dikerjakan tenaga berpengalaman dari bengkel yang sudah melayani pelanggan lebih dari 30 tahun.',
     points: ['Sambungan las rapi', 'Pengalaman 30+ tahun'],
   },
 ];
 
-const IMAGE_NUMBERS = [1, 2, 3] as const;
 const LAST = ITEMS.length - 1;
 
 /**
@@ -92,63 +93,69 @@ interface CardProps {
 
 /** Dibungkus memo: kartu tidak render ulang saat scroll (animasi memakai style langsung, bukan state). */
 const AdvantageCard = memo(({ item, index, simple, onScrollToServices, setRef }: CardProps) => {
-  const { id, icon: Icon, color, title, desc, points } = item;
+  const { icon: Icon, color, photo, title, desc, points } = item;
   return (
     <article
       ref={setRef}
       className={`${
         simple ? '' : 'absolute inset-0 will-change-transform'
-      } overflow-hidden rounded-2xl border border-white/25 text-white shadow-[0_6px_18px_rgba(11,37,69,0.18)]`}
+      } overflow-hidden rounded-3xl border border-white/15 text-white shadow-[0_12px_32px_rgba(11,34,57,0.22)]`}
       style={{
-        // Solid & opaque: tanpa backdrop-blur (sangat berat di perangkat lama)
         backgroundColor: color,
         backgroundImage:
-          'linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.08) 100%)',
+          'linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06) 100%)',
         zIndex: ITEMS.length - index,
       }}
     >
-      <div className="flex h-full flex-col p-5 sm:p-10">
-        <div className="flex items-start justify-between gap-4">
-          <h4 className="max-w-md text-[22px] sm:text-4xl font-bold leading-[1.1] tracking-tight">
-            {title}
-          </h4>
-          <span className="text-sm sm:text-lg text-white/60 tabular-nums">(0{index + 1})</span>
-        </div>
-        <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-white/80">{desc}</p>
+      <div className="grid h-full grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-10">
+        <div className="md:col-span-7 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-3 text-white/75">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+                <Icon className="h-5 w-5 text-white" aria-hidden="true" />
+              </span>
+              <span className="text-sm font-medium tabular-nums">
+                0{index + 1} / 0{ITEMS.length}
+              </span>
+            </div>
 
-        <button
-          type="button"
-          onClick={onScrollToServices}
-          className="mt-5 inline-flex items-center gap-2 min-h-[44px] self-start sm:self-end rounded-md bg-white px-4 py-2.5 text-xs font-bold uppercase text-[#0B2239] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          Jelajahi 3 layanan utama
-          <ArrowDown className="h-4 w-4" />
-        </button>
+            <h4 className="mt-5 text-2xl sm:text-4xl font-bold leading-[1.12] tracking-tight">
+              {title}
+            </h4>
+            <p className="mt-3 max-w-lg text-sm sm:text-base leading-relaxed text-white/80">
+              {desc}
+            </p>
 
-        <div className="mt-auto flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-6 pt-4">
-          <ul className="shrink-0 sm:w-48 space-y-1.5 text-sm font-medium">
-            {points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-          <div className="grid grid-cols-3 gap-2 sm:flex sm:gap-3 sm:-mr-10 overflow-hidden [@media(max-height:700px)]:hidden">
-            {IMAGE_NUMBERS.map((n) => (
-              <div
-                key={n}
-                className="relative flex h-16 min-w-0 sm:h-36 sm:w-44 sm:shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white/15"
-              >
-                <Icon className="h-6 w-6 sm:h-8 sm:w-8 text-white/70" aria-hidden="true" />
-                <img
-                  src={`/images/keunggulan/${id}-${n}.jpg`}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => (e.currentTarget.style.display = 'none')}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
-            ))}
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-white/90">
+              {points.map((point) => (
+                <li key={point} className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#8BB8D9]" aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <div className="mt-6">
+            <button
+              type="button"
+              onClick={onScrollToServices}
+              className="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-white hover:bg-[#EAF2F8] px-5 py-2.5 text-xs font-bold text-[#0B2239] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Jelajahi {MAIN_SERVICES.length} layanan utama
+              <ArrowDown className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        <div className="hidden md:block md:col-span-5 relative overflow-hidden rounded-2xl bg-white/10">
+          <img
+            src={photo}
+            alt={title}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
         </div>
       </div>
     </article>

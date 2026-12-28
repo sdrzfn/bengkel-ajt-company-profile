@@ -147,7 +147,7 @@ const BentoCatalogCard: React.FC<BentoCatalogCardProps> = ({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={() => onOpenDetail(item)}
-      className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-white/10 hover:border-[#7DD3FC]/50 bg-[#0F2942] transition-all duration-500 hover:shadow-[0_20px_50px_-15px_rgba(56,189,248,0.25)] ${spanClass}`}
+      className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-white/12 hover:border-[#8BB8D9]/55 bg-[#133353] transition-all duration-500 hover:shadow-[0_20px_50px_-15px_rgba(74,124,158,0.28)] ${spanClass}`}
     >
       {/* Media Video Full-Bleed */}
       <video
@@ -171,7 +171,7 @@ const BentoCatalogCard: React.FC<BentoCatalogCardProps> = ({
       {/* Top Row: Category & Play Badge */}
       <div className="relative z-10 flex items-center justify-between p-4 sm:p-5">
         <div className="flex items-center gap-2">
-          <span className="rounded-full border border-white/15 bg-[#0B2239]/75 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-[#BAE6FD]">
+          <span className="rounded-full border border-white/15 bg-[#0B2239]/75 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-[#CBE0F0]">
             {item.category}
           </span>
           <span className="hidden sm:inline-block rounded-full border border-white/10 bg-white/10 backdrop-blur-md px-2.5 py-1 text-[11px] font-medium text-white/85">
@@ -206,7 +206,7 @@ const BentoCatalogCard: React.FC<BentoCatalogCardProps> = ({
             onClick={() => onOpenDetail(item)}
             className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 backdrop-blur-md px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
           >
-            <Info className="h-3.5 w-3.5 text-[#7DD3FC]" />
+            <Info className="h-3.5 w-3.5 text-[#8BB8D9]" />
             Spesifikasi
           </button>
           <button
@@ -267,12 +267,12 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onBackHome }) => {
     const posterSource = capturedPosters[item.id] ?? item.posterSrc;
     const text = `Halo *${BUSINESS_INFO.name}*, saya tertarik dengan produk:
 
-    - *Nama:* ${item.title}
-    - *Kode:* ${item.id.toUpperCase()}
-    - *Kategori:* ${item.category} (${item.styleVariant})
-    - *Spesifikasi:* ${item.materialSpec}
+- *Nama:* ${item.title}
+- *Kode:* ${item.id.toUpperCase()}
+- *Kategori:* ${item.category} (${item.styleVariant})
+- *Spesifikasi:* ${item.materialSpec}
 
-    Mohon informasi harga dan detail produk. Terima kasih.`;
+Mohon informasi harga dan detail produk. Terima kasih.`;
     
     if (posterSource && typeof navigator !== 'undefined' && navigator.share) {
       const file = await getPosterFile(posterSource, `${item.id}.jpg`);
@@ -319,50 +319,51 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onBackHome }) => {
 
         <FadeIn delay={0}>
           <div className="max-w-2xl mx-auto text-center mt-4 mb-8">
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#7DD3FC]">
+            <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-[#8BB8D9]">
               Katalog &amp; Portofolio
             </p>
             <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-white">
               Hasil Karya &amp; Layanan Kami
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-[#BAE6FD]/80">
+            <p className="mt-3 text-sm sm:text-base text-[#CBE0F0]">
               Arahkan kursor ke kartu untuk memutar cuplikan pengerjaan pagar besi &amp; stainless steel, railing tangga, kanopi, serta jasa roll &amp; bubut dari{' '}
               <strong className="text-white">Agung Jaya Teknik</strong>.
             </p>
           </div>
         </FadeIn>
 
-        {/* Search Input */}
-        <div className="relative w-full max-w-md mx-auto">
-          <Search className="w-4 h-4 text-[#7DD3FC] absolute left-4 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari laser cutting, rooftop, roll, bubut..."
-            aria-label="Cari item katalog"
-            className="w-full pl-11 pr-4 py-3 rounded-full bg-[#0F2942] border border-white/15 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-[#7DD3FC]"
-          />
-        </div>
+        {/* Search & Category Filter Row */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-6">
+          <div className="relative w-full md:max-w-xs shrink-0">
+            <Search className="w-4 h-4 text-[#8BB8D9] absolute left-4 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari laser cutting, rooftop, roll..."
+              aria-label="Cari item katalog"
+              className="w-full pl-11 pr-4 py-2.5 rounded-full bg-white/[0.06] border border-white/15 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-[#8BB8D9]"
+            />
+          </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto py-6">
-          {CATALOG_CATEGORIES.map((cat) => {
-            const active = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${active
-                  ? 'bg-[#38BDF8] text-[#061320]'
-                  : 'bg-[#0F2942] text-white/80 border border-white/10 hover:bg-[#16395D] hover:text-white'
-                  }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+            {CATALOG_CATEGORIES.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${active
+                    ? 'bg-white text-[#0B2239]'
+                    : 'bg-white/[0.06] text-white/80 border border-white/12 hover:bg-white/15 hover:text-white'
+                    }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Bento Grid */}
@@ -492,7 +493,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onBackHome }) => {
                 <button
                   type="button"
                   onClick={() => orderCatalogWA(activeModalItem)}
-                  className="flex-1 py-3.5 px-5 rounded-xl bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#061320] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                  className="flex-1 py-3.5 px-5 rounded-full bg-white hover:bg-[#EAF2F8] text-[#0B2239] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageSquare className="w-4 h-4" />
                   Pesan / Konsultasi Model Ini
@@ -500,7 +501,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onBackHome }) => {
                 <button
                   type="button"
                   onClick={() => setActiveModalItem(null)}
-                  className="py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition-colors"
+                  className="py-3.5 px-5 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition-colors"
                 >
                   Tutup
                 </button>
