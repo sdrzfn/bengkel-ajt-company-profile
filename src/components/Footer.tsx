@@ -51,14 +51,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Dark footer */}
         <div className="bg-[#0B2239] text-[#CBE0F0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
-            {/* Kolom 1: Ubah dari md:col-span-5 menjadi md:col-span-4 */}
+            {/* Kolom 1: Brand & Socials */}
             <div className="md:col-span-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center overflow-hidden">
+                <div className="h-12 shrink-0 rounded-xl bg-white px-2.5 py-1.5 flex items-center justify-center">
                   <img
                     src={LOGO_AJT}
                     alt={`${BUSINESS_INFO.name} Logo`}
-                    className="w-full h-full object-contain"
+                    className="h-full w-auto object-contain"
                   />
                 </div>
                 <span className="text-base font-bold text-white">{BUSINESS_INFO.name}</span>
@@ -66,6 +66,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#9BBED9]">
                 {BUSINESS_INFO.tagline}
               </p>
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                {Object.entries(BUSINESS_INFO.socials).map(([network, url]) => (
+                  <a
+                    key={network}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-white/15 bg-white/5 hover:bg-white/15 px-3 py-1 text-xs font-medium capitalize text-[#CBE0F0] hover:text-white transition-colors"
+                  >
+                    {network}
+                  </a>
+                ))}
+              </div>
             </div>
 
             {/* Kolom 2: Ubah dari md:col-span-3 menjadi md:col-span-4 */}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Mail, Clock, Send, CheckCircle2, ExternalLink } from 'lucide-react';
+import { MapPin, Mail, Clock, Send, CheckCircle2, ExternalLink, MessageCircle } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/services';
 import { SectionHeading } from './SectionHeading';
 import FadeIn from './FadeInAnimation';
@@ -157,13 +157,28 @@ export const ContactGridSection: React.FC = () => {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B2239] hover:bg-[#133353] text-white text-sm font-bold py-3.5 transition-colors"
-                >
-                  <Send className="w-4 h-4 text-[#8BB8D9]" />
-                  Kirim Pesan
-                </button>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button
+                    type="submit"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#0B2239] hover:bg-[#133353] text-white text-sm font-bold py-3.5 px-6 transition-colors"
+                  >
+                    <Send className="w-4 h-4 text-[#8BB8D9]" />
+                    Kirim via Email
+                  </button>
+                  <a
+                    href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+                      senderName || messageBody
+                        ? `Halo ${BUSINESS_INFO.name}! Saya ${senderName || 'calon pelanggan'}.\nKategori: ${subject}\n\n${messageBody}`
+                        : `Halo ${BUSINESS_INFO.name}! Saya ingin konsultasi & estimasi harga.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-[#D9E6F2] bg-[#F8FAFC] hover:bg-[#EAF2F8] text-[#0B2239] text-sm font-bold py-3.5 px-6 transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#4A7C9E]" />
+                    Chat WhatsApp
+                  </a>
+                </div>
 
                 {submitted && (
                   <div
