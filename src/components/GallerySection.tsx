@@ -1,16 +1,15 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ImageIcon } from 'lucide-react';
 import FadeIn from './FadeInAnimation';
+import { SectionHeading } from './SectionHeading';
 
 interface GalleryItem {
   id: string;
   title: string;
   caption: string;
-  /** File di folder public/, mis. '/foto_kanopi.webp'. Kalau file belum ada, tampil kotak placeholder. */
   image: string;
 }
 
-// TODO: foto 4–8 belum ada. Taruh di public/ dengan nama ini, lalu sesuaikan judul & caption.
 const GALLERY: GalleryItem[] = [
   { id: 'pagar', title: 'Pagar & Railing', caption: 'Model minimalis hingga klasik', image: '/foto_pagar_3.jpeg' },
   { id: 'kanopi', title: 'Kanopi Spandek & Rooftop', caption: 'Rangka kokoh untuk hunian dan usaha', image: '/foto_kanopi.webp' },
@@ -27,8 +26,6 @@ const MIN_COPIES = 3; // jumlah salinan minimum per baris (dihitung ulang sesuai
 const OPEN_MS = 300; // durasi buka kartu
 const HALF = Math.ceil(GALLERY.length / 2);
 
-// Baris kedua: foto sama, urutan digeser setengah.
-// Baris atas jalan ke kiri, baris bawah ke kanan.
 const ROWS = [GALLERY, [...GALLERY.slice(HALF), ...GALLERY.slice(0, HALF)]];
 
 /** Caption muncul dengan animasi CSS saat kartu dibuka (hanya kartu terbuka yang punya elemen ini). */
@@ -79,7 +76,6 @@ const Photo: React.FC<{ item: GalleryItem }> = memo(({ item }) => {
       src={item.image}
       alt=""
       draggable={false}
-      // Salinan yang jauh dari layar tidak ikut diunduh/di-decode sampai mendekat
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
@@ -297,21 +293,17 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenCatalog })
       <style>{GALLERY_CSS}</style>
 
       {/* FadeIn hanya membungkus judul; baris foto yang bergerak tidak berada di dalam elemen ber-transform */}
-      <FadeIn delay={200}>
-        <div className="mx-auto mb-10 flex max-w-5xl flex-col items-start gap-6 px-4 sm:px-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm font-semibold text-[#4A7C9E]">Galeri Proyek</p>
-            <h2 className="mt-1 max-w-xl text-3xl font-extrabold tracking-tight text-[#0B2239] sm:text-4xl">
-              Hasil Pengerjaan Agung Jaya Teknik
-            </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#4F6B85]">
-              Cuplikan pekerjaan kami. Lihat katalog untuk pilihan model dan spesifikasi lengkap.
-            </p>
-          </div>
+      <FadeIn delay={150}>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-10 flex flex-col items-center">
+          <SectionHeading
+            label="Galeri Proyek"
+            title="Hasil Pengerjaan Agung Jaya Teknik"
+            description="Cuplikan pekerjaan kami. Lihat katalog untuk pilihan model dan spesifikasi lengkap."
+          />
           <button
             type="button"
             onClick={onOpenCatalog}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0B2239] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#1D4E7A]"
+            className="-mt-4 inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0B2239] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#133353]"
           >
             Lihat Katalog Lengkap
             <ArrowRight className="h-4 w-4" />
@@ -333,7 +325,6 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onOpenCatalog })
               viewRefs.current[r] = el;
             }}
             onScroll={simple ? undefined : resetScroll}
-            // layout+paint containment: perubahan lebar kartu tidak memicu hitung ulang tata letak halaman
             className={simple ? 'overflow-x-auto' : 'overflow-hidden [contain:layout_paint]'}
           >
             <div
