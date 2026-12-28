@@ -13,11 +13,11 @@ const LINKS: { label: string; page: PageView; section?: string }[] = [
   { label: 'Profil', page: 'home', section: 'profile-section' },
   { label: 'Layanan', page: 'home', section: 'layanan' },
   { label: 'Galeri', page: 'home', section: 'galeri' },
-  { label: 'Katalog', page: 'catalog' },
+  { label: 'Testimoni', page: 'home', section: 'testimoni' },
   { label: 'Kontak', page: 'home', section: 'kontak-lokasi' },
 ];
 
-const OBSERVED_SECTIONS = ['profile-section', 'layanan', 'galeri', 'kontak-lokasi'];
+const OBSERVED_SECTIONS = ['profile-section', 'layanan', 'galeri', 'testimoni', 'kontak-lokasi'];
 
 export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -56,8 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
   )}`;
 
   const isActive = (link: (typeof LINKS)[number]) => {
-    if (activePage === 'catalog') return link.page === 'catalog';
-    if (link.page !== 'home') return false;
+    if (activePage !== 'home') return false;
     if (!link.section) return activeSection === null;
     return activeSection === link.section;
   };
@@ -72,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
 
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E3EDF5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
         {/* Logo */}
         <button
           type="button"
@@ -80,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
             setActiveSection(null);
             onNavigate('home');
           }}
-          className="flex items-center shrink-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2239]"
+          className="flex items-center shrink-0 lg:justify-self-start rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2239]"
           aria-label="Agung Jaya Teknik, ke beranda"
         >
           <img
@@ -91,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
         </button>
 
         {/* Desktop links */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Navigasi utama">
+        <nav className="hidden lg:flex items-center justify-center gap-4 xl:gap-8" aria-label="Navigasi utama">
           {LINKS.map((link) => {
             const active = isActive(link);
             return (
@@ -100,11 +99,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
                 type="button"
                 onClick={() => go(link)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative py-1 text-sm transition-colors ${
-                  active
+                className={`relative py-1 text-sm transition-colors ${active
                     ? 'text-[#0B2239] font-semibold'
                     : 'text-[#4F6B85] font-medium hover:text-[#0B2239]'
-                }`}
+                  }`}
               >
                 {link.label}
                 {active && (
@@ -119,12 +117,25 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
         </nav>
 
         {/* CTA + mobile toggle */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:justify-self-end">
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              onNavigate('catalog');
+            }}
+            aria-current={activePage === 'catalog' ? 'page' : undefined}
+            className={`inline-flex h-10 items-center gap-1.5 rounded-full border border-[#4A7C9E] px-4 xl:px-5 text-sm font-semibold text-[#0B2239] transition-colors hover:bg-[#4A7C9E]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A7C9E] ${activePage === 'catalog' ? 'bg-[#4A7C9E]/15' : 'bg-transparent'
+              }`}
+          >
+            Katalog
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </button>
           <a
             href={ctaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#0B2239] hover:bg-[#133353] text-white text-sm font-semibold pl-5 pr-4 py-2.5 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#0B2239] hover:bg-[#133353] text-white text-sm font-semibold h-10 px-4 xl:px-5 transition-colors"
           >
             Konsultasi
             <ArrowUpRight className="w-4 h-4" />
