@@ -29,10 +29,8 @@ const SLIDE_MS = 900; // lama animasi kartu -> background
 const EASE = 'cubic-bezier(0.7, 0, 0.2, 1)';
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap');
-.svc-display { font-family: Oswald, 'Arial Narrow', sans-serif; }
-.svc-stage { --cw: 150px; --ch: 210px; --gap: 14px; }
-@media (min-width: 1024px) { .svc-stage { --cw: 200px; --ch: 300px; --gap: 24px; } }
+.svc-stage { --cw: 148px; --ch: 204px; --gap: 14px; }
+@media (min-width: 1024px) { .svc-stage { --cw: 196px; --ch: 276px; --gap: 20px; } }
 .svc-line { display: block; overflow: hidden; }
 .svc-line > * { animation: svc-up .7s cubic-bezier(.22,1,.36,1) both; }
 .svc-out { animation: svc-out .35s ease both; }
@@ -187,7 +185,6 @@ export const ServicesSection: React.FC = () => {
     );
   };
 
-  const isCurrentSelected = selectedServices.includes(currentItem.name);
   const autoplay = !reduced && !paused;
   const running = autoplay && inView && !holding && !rect;
 
@@ -214,34 +211,34 @@ export const ServicesSection: React.FC = () => {
       >
         {/* <span aria-hidden="true" className="mb-3 block h-1 w-8 rounded-full bg-[#38BDF8]" /> */}
         {line(delay, (
-          <span className="text-sm text-white/85 sm:text-base">
-            {item.groupTitle}
+          <span className="inline-flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-medium text-[#CBE0F0]">
+            <span>{item.groupTitle}</span>
             {item.tag && (
-              <span className="ml-3 rounded-full bg-[#38BDF8] px-2.5 py-0.5 text-[11px] font-bold text-[#05101C]">
+              <span className="rounded-full bg-[#8BB8D9]/20 border border-[#8BB8D9]/40 px-2.5 py-0.5 text-[11px] font-semibold text-[#E2EEF8]">
                 {item.tag}
               </span>
             )}
           </span>
         ))}
-        <h3 className="svc-display my-2 text-4xl font-semibold uppercase leading-[1.08] text-white sm:text-5xl xl:text-7xl">
+        <h3 className="my-2.5 text-3xl font-bold tracking-tight leading-[1.1] text-white sm:text-4xl xl:text-5xl">
           {line(delay + 80, item.name)}
         </h3>
-        {line(delay + 160, <span className="text-sm font-semibold text-[#BAE6FD]">{item.material}</span>)}
+        {line(delay + 160, <span className="text-sm font-medium text-[#8BB8D9]">{item.material}</span>)}
         {line(delay + 220, (
-          <span className="mt-2 line-clamp-3 max-w-md text-sm leading-relaxed text-white/80">
+          <span className="mt-2.5 line-clamp-3 max-w-md text-sm leading-relaxed text-white/80">
             {item.description}
           </span>
         ))}
         {line(delay + 300, (
-          <span className="flex flex-wrap items-center gap-3 pt-5">
+          <span className="flex flex-wrap items-center gap-3 pt-6">
             <button
               type="button"
               tabIndex={outgoing ? -1 : 0}
               onClick={() => handleConsultWA(item.name)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8] px-5 py-3 text-sm font-bold text-[#05101C] transition-colors hover:bg-[#7DD3FC]"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#0B2239] transition-colors hover:bg-[#EAF2F8]"
             >
               <MessageCircle className="h-4 w-4" />
-              Konsultasi Layanan Ini
+              Konsultasi Layanan
             </button>
             <button
               type="button"
@@ -249,11 +246,13 @@ export const ServicesSection: React.FC = () => {
               aria-pressed={selected}
               onClick={() => toggleSelect(item.name)}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm font-semibold transition-colors ${
-                selected ? 'border-[#38BDF8] bg-[#38BDF8]/25' : 'border-white/45 hover:bg-white/10'
+                selected
+                  ? 'border-[#8BB8D9] bg-[#4A7C9E]/35 text-white'
+                  : 'border-white/35 text-white hover:bg-white/10'
               }`}
             >
               <Check className="h-4 w-4" />
-              {selected ? 'Masuk Daftar Tanya' : 'Tambah ke Daftar'}
+              {selected ? 'Ditambahkan' : 'Tambah ke Daftar'}
             </button>
           </span>
         ))}
@@ -300,20 +299,21 @@ export const ServicesSection: React.FC = () => {
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#05101C]/85 via-[#05101C]/35 to-transparent" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#05101C]/70 via-transparent to-[#05101C]/50" />
 
-          {/* Garis waktu autoplay di atas */}
+          {/* Garis waktu autoplay tipis di atas */}
           {autoplay && (
             <div
               key={seq}
               aria-hidden="true"
               onAnimationEnd={() => go(1)}
-              className="svc-timer absolute inset-x-0 top-0 h-1 bg-[#38BDF8]"
+              className="svc-timer absolute inset-x-0 top-0 h-0.5 bg-[#8BB8D9]"
               style={{ animationPlayState: running ? 'running' : 'paused' }}
             />
           )}
 
           <header className="px-5 pt-8 sm:px-10 lg:px-16">
-            {/* <p className="text-sm text-[#BAE6FD]">Layanan Kami</p> */}
-            <h2 className="text-lg font-bold sm:text-xl">Layanan Kami</h2>
+            <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#8BB8D9]">
+              Layanan Kami
+            </p>
           </header>
 
           <div className="flex flex-1 flex-col justify-end gap-4 lg:grid lg:grid-cols-12 lg:items-center lg:gap-0">
@@ -359,9 +359,10 @@ export const ServicesSection: React.FC = () => {
                         <Media item={item} />
                       </span>
                       <span className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#05101C]/90 via-[#05101C]/20 to-transparent p-4">
-                        <span aria-hidden="true" className="mb-2 h-0.5 w-4 bg-white/80" />
-                        <span className="line-clamp-1 text-[11px] text-white/75">{item.material}</span>
-                        <span className="svc-display line-clamp-2 text-base font-semibold uppercase leading-tight lg:text-xl">
+                        <span className="text-[11px] font-medium tabular-nums text-[#8BB8D9]">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug text-white lg:text-base">
                           {item.name}
                         </span>
                       </span>
@@ -390,37 +391,38 @@ export const ServicesSection: React.FC = () => {
                 {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
               </button>
             )}
-            <div aria-hidden="true" className="mx-2 h-0.5 flex-1 bg-white/25">
+            <div aria-hidden="true" className="mx-2 h-0.5 flex-1 bg-white/20">
               <div
-                className="h-full bg-[#38BDF8] transition-[width] duration-700"
+                className="h-full bg-[#8BB8D9] transition-[width] duration-700"
                 style={{ width: `${((active + 1) / total) * 100}%` }}
               />
             </div>
-            <div className="svc-display text-4xl font-semibold tabular-nums sm:text-6xl" aria-label={`Layanan ${active + 1} dari ${total}`}>
+            <div className="text-2xl font-bold tabular-nums text-white/90 sm:text-3xl" aria-label={`Layanan ${active + 1} dari ${total}`}>
               {String(active + 1).padStart(2, '0')}
+              <span className="text-sm font-medium text-white/45"> / {String(total).padStart(2, '0')}</span>
             </div>
           </div>
         </div>
 
           {/* Quick Selection Bar jika user mencentang beberapa layanan sekaligus */}
           {selectedServices.length > 0 && (
-            <div className="flex flex-col items-start justify-between gap-4 bg-[#0F2942] px-5 py-4 sm:flex-row sm:items-center sm:px-10 lg:px-16">
-              <div className="text-sm text-[#BAE6FD]">
+            <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 bg-[#133353] px-5 py-4 sm:flex-row sm:items-center sm:px-10 lg:px-16">
+              <div className="text-sm text-[#CBE0F0]">
                 <span className="font-bold text-white">
                   {selectedServices.length} layanan
                 </span>{' '}
-                dipilih untuk dikonsultasikan:{' '}
-                <span className="text-white/80">
+                dipilih:{' '}
+                <span className="text-white/85">
                   {selectedServices.join(', ')}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => handleConsultWA()}
-                className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#38BDF8] hover:bg-[#7DD3FC] px-4 py-2.5 text-sm font-bold text-[#05101C] transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#EAF2F8] px-5 py-2.5 text-sm font-bold text-[#0B2239] transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                Kirim Daftar ke WhatsApp
+                Kirim ke WhatsApp
               </button>
             </div>
           )}
