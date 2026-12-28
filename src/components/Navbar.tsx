@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/services';
 import { PageView } from '../types';
@@ -17,54 +17,105 @@ const LINKS: { label: string; page: PageView; section?: string }[] = [
   { label: 'Kontak', page: 'home', section: 'kontak-lokasi' },
 ];
 
+const OBSERVED_SECTIONS = ['profile-section', 'layanan', 'galeri', 'kontak-lokasi'];
+
 export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (activePage !== 'home') {
+      setActiveSection(null);
+      return;
+    }
+
+    const handleScroll = () => {
+      if (window.scrollY < 260) {
+        setActiveSection(null);
+        return;
+      }
+      let current: string | null = null;
+      for (const id of OBSERVED_SECTIONS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 160 && rect.bottom > 160) {
+          current = id;
+        }
+      }
+      if (current) setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [activePage]);
 
   const ctaUrl = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
     'Halo Agung Jaya Teknik! Saya ingin konsultasi & estimasi harga.'
   )}`;
 
-  const isActive = (link: (typeof LINKS)[number]) =>
-    (link.page === 'catalog' && activePage === 'catalog') ||
-    (link.label === 'Beranda' && activePage === 'home');
+  const isActive = (link: (typeof LINKS)[number]) => {
+    if (activePage === 'catalog') return link.page === 'catalog';
+    if (link.page !== 'home') return false;
+    if (!link.section) return activeSection === null;
+    return activeSection === link.section;
+  };
 
   const go = (link: (typeof LINKS)[number]) => {
     setMenuOpen(false);
+    if (link.page === 'home') {
+      setActiveSection(link.section ?? null);
+    }
     onNavigate(link.page, link.section);
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-[#E3EDF5]">
+    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E3EDF5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-6">
         {/* Logo */}
         <button
           type="button"
-          onClick={() => onNavigate('home')}
-          className="flex items-center shrink-0"
+          onClick={() => {
+            setActiveSection(null);
+            onNavigate('home');
+          }}
+          className="flex items-center shrink-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2239]"
           aria-label="Agung Jaya Teknik, ke beranda"
         >
           <img
             src="/ajt-logo-no-bg.png"
             alt="Agung Jaya Teknik - Las & Bubut"
-            className="h-20 w-auto object-contain"
+            className="h-11 lg:h-12 w-auto object-contain"
           />
         </button>
 
         {/* Desktop links */}
         <nav className="hidden lg:flex items-center gap-8" aria-label="Navigasi utama">
-          {LINKS.map((link) => (
-            <button
-              key={link.label}
-              type="button"
-              onClick={() => go(link)}
-              className={`text-sm font-medium transition-colors ${isActive(link)
-                  ? 'text-[#0B2239] font-semibold'
-                  : 'text-[#4F6B85] hover:text-[#0B2239]'
+          {LINKS.map((link) => {
+            const active = isActive(link);
+            return (
+              <button
+                key={link.label}
+                type="button"
+                onClick={() => go(link)}
+                aria-current={active ? 'page' : undefined}
+                className={`relative py-1 text-sm transition-colors ${
+                  active
+                    ? 'text-[#0B2239] font-semibold'
+                    : 'text-[#4F6B85] font-medium hover:text-[#0B2239]'
                 }`}
-            >
-              {link.label}
-            </button>
-          ))}
+              >
+                {link.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-[#4A7C9E]"
+                  />
+                )}
+              </button>
+            );
+          })}
         </nav>
 
         {/* CTA + mobile toggle */}
