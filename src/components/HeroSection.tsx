@@ -8,7 +8,7 @@ interface HeroSectionProps {
   onScrollToServices: () => void;
 }
 
-const HERO_IMAGE = '/foto_kantor.jpeg';
+const HERO_IMAGE = '/foto_kantor.webp';
 
 const HIGHLIGHTS = [
   { value: '30+', label: 'Tahun Pengalaman' },
