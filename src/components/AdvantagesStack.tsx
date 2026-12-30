@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { ArrowDown, Award, Ruler, ShieldCheck, ClipboardCheck, BadgeCheck, CheckCircle2 } from 'lucide-react';
-import { MAIN_SERVICES } from '../data/services';
+// import { MAIN_SERVICES } from '../data/services';
 
 const ITEMS = [
   {
@@ -51,6 +51,7 @@ const ITEMS = [
 ];
 
 const LAST = ITEMS.length - 1;
+const STEP_VH = 65; // panjang scroll per kartu; makin kecil, makin cepat kartu berganti
 
 /**
  * Tinggi memakai svh (tinggi layar saat address bar tampil) supaya kartu tidak terpotong di browser HP.
@@ -107,7 +108,11 @@ const AdvantageCard = memo(({ item, index, simple, onScrollToServices, setRef }:
         zIndex: ITEMS.length - index,
       }}
     >
-      <div className="grid h-full grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-10">
+      <div
+        className={`grid h-full grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-10 ${
+          simple ? '' : 'will-change-[opacity]'
+        }`}
+      >
         <div className="md:col-span-7 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 text-white/75">
@@ -142,7 +147,7 @@ const AdvantageCard = memo(({ item, index, simple, onScrollToServices, setRef }:
               onClick={onScrollToServices}
               className="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-white hover:bg-[#EAF2F8] px-5 py-2.5 text-xs font-bold text-[#0B2239] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Jelajahi {MAIN_SERVICES.length} layanan utama
+              Jelajahi semua layanan utama
               <ArrowDown className="h-4 w-4" />
             </button>
           </div>
@@ -179,6 +184,7 @@ export const AdvantagesStack: React.FC<{ onScrollToServices: () => void }> = ({
 
     let frame = 0;
     let inView = true;
+    let decoded = false;
     let lastPos = -1;
     let lastActive = -1;
 
@@ -234,7 +240,10 @@ export const AdvantagesStack: React.FC<{ onScrollToServices: () => void }> = ({
 
         // isi kartu belakang disamarkan supaya teksnya tidak tampak menembus
         const content = card.firstElementChild as HTMLElement | null;
-        if (content) content.style.opacity = depth > 0 ? String(clamp(1 - (i - pos) * 1.2)) : '';
+        if (content) {
+          const opacity = depth > 0 ? String(clamp(1 - (i - pos) * 1.2)) : '';
+          if (content.style.opacity !== opacity) content.style.opacity = opacity;
+        }
       }
 
       // inert hanya diubah saat kartu aktif berganti, bukan tiap frame
@@ -254,9 +263,18 @@ export const AdvantagesStack: React.FC<{ onScrollToServices: () => void }> = ({
       io = new IntersectionObserver(
         ([entry]) => {
           inView = entry.isIntersecting;
-          if (inView) schedule();
+          if (!inView) return;
+          schedule();
+          if (!decoded && window.matchMedia('(min-width: 768px)').matches) {
+            decoded = true;
+            // Foto didekode lebih awal supaya tidak tersendat saat kartu berganti
+            track.querySelectorAll('img').forEach((img) => {
+              img.loading = 'eager';
+              img.decode().catch(() => {});
+            });
+          }
         },
-        { rootMargin: '200px 0px' }
+        { rootMargin: '600px 0px' }
       );
       io.observe(track);
     }
@@ -274,8 +292,13 @@ export const AdvantagesStack: React.FC<{ onScrollToServices: () => void }> = ({
       remeasure();
     };
     let ro: ResizeObserver | undefined;
+    let resizeTimer = 0;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(remeasure);
+      // Tinggi halaman sering berubah beruntun (gambar dimuat); ukur sekali setelah tenang
+      ro = new ResizeObserver(() => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(remeasure, 150);
+      });
       ro.observe(document.body);
     }
 
@@ -286,6 +309,7 @@ export const AdvantagesStack: React.FC<{ onScrollToServices: () => void }> = ({
     window.addEventListener('load', remeasure);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(resizeTimer);
       io?.disconnect();
       ro?.disconnect();
       window.removeEventListener('scroll', schedule);
@@ -304,7 +328,7 @@ export const AdvantagesStack: React.FC<{ onScrollToServices: () => void }> = ({
       </header>
 
       {/* Tinggi track menentukan panjang scroll animasi */}
-      <div ref={trackRef} style={simple ? undefined : { height: `${ITEMS.length * 80}vh` }}>
+      <div ref={trackRef} style={simple ? undefined : { height: `${ITEMS.length * STEP_VH}vh` }}>
         <div
           ref={stageRef}
           className={
