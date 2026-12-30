@@ -9,7 +9,7 @@ interface LogoAJTProps {
 export const LogoAJT: React.FC<LogoAJTProps> = ({
   variant = 'default',
   className = '',
-  src = '/ajt-logo-no-bg.png',
+  src = '/ajt-logo-no-bg.webp',
 }) => {
   const isLight = variant === 'light';
 

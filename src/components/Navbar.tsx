@@ -83,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
           aria-label="Agung Jaya Teknik, ke beranda"
         >
           <img
-            src="/ajt-logo-no-bg.png"
+            src="/ajt-logo-no-bg.webp"
             alt="Agung Jaya Teknik - Las & Bubut"
             className="h-11 lg:h-12 w-auto object-contain"
           />

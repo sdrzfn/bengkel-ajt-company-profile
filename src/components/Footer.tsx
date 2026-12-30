@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     'Halo Agung Jaya Teknik! Saya ingin konsultasi proyek.'
   )}`;
 
-  const LOGO_AJT = '/ajt-logo-no-bg.png'
+  const LOGO_AJT = '/ajt-logo-no-bg.webp'
 
   return (
     <footer>

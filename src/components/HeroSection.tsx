@@ -110,7 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="flex items-center gap-4">
                   <div className="flex h-12 shrink-0 items-center justify-center rounded-xl border border-[#E3EDF5] bg-[#F8FAFC] px-3 py-1.5">
                     <img
-                      src="/ajt-logo-no-bg.png"
+                      src="/ajt-logo-no-bg.webp"
                       alt={`Logo ${BUSINESS_INFO.name}`}
                       className="h-full w-auto object-contain"
                     />
